@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЖИ дәуіріндегі мемлекеттік қызметке дайындық тесті | Офицеров Сергей</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <meta name="description" content="Мемлекеттік қызметшілерге арналған тегін тест: 24 жағдаяттық сұрақ, 6 тақырып бойынша профиль, ұсыныстар және 30 күндік жеке жоспар. Тест на готовность госслужащего к работе с ИИ.">
+    <meta property="og:url" content="https://ofitserov.kz/ai-test.html">
+    <meta property="og:site_name" content="Офицеров Сергей">
+    <meta property="og:locale" content="kk_KZ">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <link rel="canonical" href="https://ofitserov.kz/ai-test.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ЖИ дәуіріндегі мемлекеттік қызметке дайынсыз ба? | Готовы ли вы к госслужбе с ИИ?">
+    <meta property="og:description" content="24 жағдаяттық сұрақ, 6 тақырып бойынша профиль және 30 күндік жоспар. 24 ситуационных вопроса, профиль по 6 темам и план на 30 дней.">
+    <meta property="og:image" content="https://ofitserov.kz/assets/images/lector.jpg">
+    <meta name="twitter:image" content="https://ofitserov.kz/assets/images/lector.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ЖИ дәуіріндегі мемлекеттік қызметке дайынсыз ба? | Готовы ли вы к госслужбе с ИИ?">
+    <meta name="twitter:description" content="24 жағдаяттық сұрақ, 6 тақырып бойынша профиль және 30 күндік жоспар. 24 ситуационных вопроса, профиль по 6 темам и план на 30 дней.">
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/css/lecture.css">
+    <style>
+        /* Стили теста. Все классы с префиксом qz-, чтобы не пересекаться с tailwind.css.
+           Кнопки — через button.qz-*: preflight из tailwind.css (грузится позже)
+           сбрасывает фон у [type='button'], нужна специфичность выше. */
+        .qz-wrap { max-width: 780px; margin: 0 auto; }
+        .qz-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 20px -6px rgba(15, 23, 42, .08); }
+        .qz-lead { font-size: 1.125rem; line-height: 1.6; color: #1e293b; margin: 0 0 1.25rem; }
+        .qz-h2 { font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 800; color: #1e1b4b; margin: 0 0 1rem; }
+        .qz-h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; color: #1e1b4b; margin: 0 0 .75rem; }
+        .qz-muted { color: #64748b; }
+        .qz-small { font-size: .85rem; }
+        .qz-note { font-size: .95rem; color: #475569; margin: .5rem 0; }
+
+        .qz-topics { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: 1fr; gap: .5rem; }
+        @media (min-width: 640px) { .qz-topics { grid-template-columns: 1fr 1fr; } }
+        .qz-topics li { display: flex; align-items: center; gap: .6rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .6rem .8rem; font-weight: 500; }
+        .qz-num { flex: 0 0 auto; width: 1.75rem; height: 1.75rem; border-radius: .5rem; background: #fbbf24; color: #1e1b4b; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: .9rem; }
+
+        .qz-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+        button.qz-btn { -webkit-appearance: none; appearance: none; border: 2px solid transparent; border-radius: .9rem; padding: .85rem 1.4rem; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: inherit; line-height: 1.2; transition: background-color .15s, border-color .15s, opacity .15s; }
+        button.qz-btn-primary { background: #1e1b4b; color: #fff; }
+        button.qz-btn-primary:hover:not(:disabled) { background: #312e81; }
+        button.qz-btn-ghost { background: #fff; color: #1e1b4b; border-color: #cbd5e1; }
+        button.qz-btn-ghost:hover:not(:disabled) { border-color: #1e1b4b; }
+        button.qz-btn:disabled { opacity: .4; cursor: not-allowed; }
+        button.qz-btn:focus-visible, button.qz-opt:focus-visible, .qz-review summary:focus-visible, .qz-check summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+        .qz-progress-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .875rem; font-weight: 600; color: #475569; margin-bottom: .5rem; }
+        .qz-topic-tag { background: #eef2ff; color: #3730a3; border-radius: .5rem; padding: .15rem .55rem; }
+        .qz-bar { height: .5rem; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 1.25rem; }
+        .qz-bar > div { height: 100%; background: #fbbf24; border-radius: 99px; transition: width .3s; }
+        .qz-question { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; line-height: 1.45; font-weight: 700; color: #1e1b4b; margin: 0 0 .35rem; outline: none; }
+        .qz-hint { font-size: .85rem; color: #64748b; margin: 0 0 1rem; }
+        .qz-options { display: grid; gap: .6rem; }
+        button.qz-opt { -webkit-appearance: none; appearance: none; display: flex; align-items: flex-start; gap: .75rem; width: 100%; text-align: left; background: #fff; border: 2px solid #e2e8f0; border-radius: .9rem; padding: .85rem 1rem; font-size: 1rem; line-height: 1.45; color: #1e293b; cursor: pointer; font-family: inherit; transition: border-color .15s, background-color .15s; }
+        button.qz-opt:hover { border-color: #a5b4fc; background: #f8fafc; }
+        button.qz-opt.is-chosen { border-color: #1e1b4b; background: #eef2ff; }
+        .qz-letter { flex: 0 0 auto; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 2px solid #cbd5e1; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; color: #475569; margin-top: .05rem; }
+        button.qz-opt.is-chosen .qz-letter { background: #1e1b4b; border-color: #1e1b4b; color: #fff; }
+        .qz-nav { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.5rem; }
+
+        .qz-summary { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #e0e7ff; border: 0; }
+        .qz-summary p { margin: .5rem 0; line-height: 1.6; }
+        .qz-summary .qz-muted { color: #c7d2fe; }
+        .qz-kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; color: #fbbf24 !important; }
+        .qz-level { font-family: 'Montserrat', sans-serif; font-size: 1.9rem; font-weight: 800; color: #fff; margin: .25rem 0; outline: none; }
+        .qz-score { font-size: 1.1rem; }
+        .qz-score b { font-size: 1.5rem; color: #fbbf24; }
+
+        .qz-alert { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 1.25rem; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; color: #7f1d1d; }
+        .qz-alert .qz-h3 { color: #991b1b; }
+        .qz-alert p { margin: 0; line-height: 1.6; }
+
+        .qz-prow { margin-bottom: .9rem; }
+        .qz-plabel { display: flex; justify-content: space-between; gap: .75rem; font-size: .95rem; margin-bottom: .3rem; }
+        .qz-pbar { height: .7rem; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+        .qz-pbar > div { height: 100%; border-radius: 99px; min-width: 4px; }
+        .qz-pbar.is-good > div { background: #16a34a; }
+        .qz-pbar.is-mid > div { background: #f59e0b; }
+        .qz-pbar.is-low > div { background: #dc2626; }
+
+        .qz-strong { border-left: 4px solid #16a34a; padding: .25rem 0 .25rem 1rem; margin-bottom: 1rem; }
+        .qz-strong h3, .qz-grow h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; color: #1e1b4b; margin: 0 0 .35rem; }
+        .qz-strong p { margin: 0; line-height: 1.6; color: #334155; }
+        .qz-grow { border: 1px solid #fde68a; background: #fffbeb; border-radius: 1rem; padding: 1rem 1.15rem; margin-bottom: 1rem; }
+        .qz-grow dl { margin: .5rem 0 0; }
+        .qz-grow dt { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #92400e; margin-top: .75rem; }
+        .qz-grow dd { margin: .2rem 0 0; line-height: 1.6; color: #1e293b; }
+        .qz-rule { font-weight: 600; color: #1e1b4b !important; }
+        .qz-pill { display: inline-block; font-size: .8rem; background: #fde68a; color: #78350f; border-radius: .4rem; padding: .05rem .45rem; margin-left: .25rem; vertical-align: middle; }
+        .qz-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+        .qz-lecture { display: inline-block; font-size: .9rem; font-weight: 600; color: #3730a3; background: #fff; border: 1px solid #c7d2fe; border-radius: .6rem; padding: .3rem .65rem; text-decoration: none; }
+        .qz-lecture:hover { background: #eef2ff; }
+        .qz-check { margin-top: .9rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .6rem .9rem; }
+        .qz-check summary { cursor: pointer; font-weight: 700; color: #1e1b4b; }
+        .qz-check ol { margin: .6rem 0 .4rem 1.2rem; padding: 0; list-style: decimal; line-height: 1.6; }
+        .qz-check p { margin: 0; font-size: .9rem; color: #475569; }
+
+        .qz-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+        .qz-plan li { border: 1px solid #e2e8f0; border-radius: .9rem; padding: .85rem 1rem; }
+        .qz-plan p { margin: .3rem 0 0; line-height: 1.55; }
+        .qz-week { display: inline-block; font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #1e1b4b; background: #fbbf24; border-radius: .4rem; padding: .1rem .5rem; }
+
+        .qz-why-card p { line-height: 1.6; margin: 0 0 .5rem; }
+        .qz-why { margin: .25rem 0 .75rem 1.2rem; padding: 0; list-style: disc; line-height: 1.6; }
+        .qz-why li { margin-bottom: .4rem; }
+
+        .qz-review { border: 1px solid #e2e8f0; border-radius: .9rem; margin-top: .6rem; }
+        .qz-review summary { cursor: pointer; padding: .8rem 1rem; font-weight: 700; color: #1e1b4b; }
+        .qz-review ol { list-style: none; margin: 0; padding: 0 1rem 1rem; display: grid; gap: .75rem; }
+        .qz-review li { border-left: 4px solid #16a34a; padding: .25rem 0 .25rem .85rem; }
+        .qz-review li.is-bad { border-left-color: #dc2626; }
+        .qz-review li p { margin: .25rem 0; line-height: 1.55; }
+        .qz-rq { font-weight: 600; }
+
+        @media (max-width: 480px) {
+            .qz-card { padding: 1.1rem; }
+            .qz-level { font-size: 1.5rem; }
+            .qz-nav button.qz-btn { flex: 1; padding: .85rem .8rem; }
+            .qz-actions button.qz-btn { width: 100%; }
+        }
+
+        @media print {
+            header, footer, .qz-final, .qz-review-card, .back-to-top { display: none !important; }
+            body { background: #fff !important; }
+            .qz-card, .qz-grow, .qz-alert { box-shadow: none; break-inside: avoid; }
+            .qz-summary { background: #fff; color: #1e293b; border: 2px solid #1e1b4b; }
+            .qz-summary .qz-level { color: #1e1b4b; }
+            .qz-summary .qz-muted { color: #475569; }
+            .qz-score b { color: #1e1b4b; }
+            .qz-pbar > div, .qz-week, .qz-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .qz-check { display: block; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col" data-lang="kk">
+
+    <!-- Хедер -->
+    <header class="bg-indigo-950 text-white shadow-md border-b border-indigo-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 pt-6 pb-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-amber-400 text-indigo-950 text-sm font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        <span class="lang-kk">Білім беру порталы</span>
+                        <span class="lang-ru">Образовательный портал</span>
+                    </span>
+
+                    <!-- Языковой переключатель -->
+                    <div class="inline-flex items-center bg-indigo-900/80 p-1 rounded-xl border border-indigo-700/60 text-sm">
+                        <button onclick="setLanguage('kk')" id="btn-lang-kk" class="px-3 py-1 rounded-lg transition-all text-indigo-950 bg-amber-400 font-bold shadow">
+                            ҚАЗ
+                        </button>
+                        <button onclick="setLanguage('ru')" id="btn-lang-ru" class="px-3 py-1 rounded-lg transition-all text-indigo-200 hover:text-white">
+                            RU
+                        </button>
+                    </div>
+                </div>
+
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+                    <span class="lang-kk">Жасанды интеллект</span>
+                    <span class="lang-ru">Искусственный интеллект</span>
+                </h1>
+            </div>
+
+        </div>
+
+        <!-- Навигация -->
+        <div class="bg-indigo-900/60 border-t border-indigo-800/80 px-6 py-2.5">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-2 text-xs sm:text-sm md:text-base font-semibold">
+                <a href="index.html#lectures" class="text-slate-300 hover:text-amber-400 transition-colors">
+                    <span class="lang-kk">Бас бет (Дәрістер)</span>
+                    <span class="lang-ru">Главная (Лекции)</span>
+                </a>
+                <a href="videos.html" class="text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-red-500 fill-current" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                    <span class="lang-kk">Бейнесабақтар</span>
+                    <span class="lang-ru">Видеоуроки</span>
+                </a>
+                <a href="ai-test.html" class="text-amber-400 font-bold flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span class="lang-kk">ЖИ-ға дайындық тесті</span>
+                    <span class="lang-ru">Тест готовности к ИИ</span>
+                </a>
+                <a href="o-lektore.html" class="text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span class="lang-kk">Дәріскер туралы</span>
+                    <span class="lang-ru">О лекторе</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="max-w-6xl mx-auto px-6 py-10 flex-grow w-full">
+        <div class="qz-wrap">
+            <div class="mb-6">
+                <h2 class="text-3xl font-extrabold text-indigo-950">
+                    <span class="lang-kk">ЖИ дәуіріндегі мемлекеттік қызметке дайынсыз ба?</span>
+                    <span class="lang-ru">Готовы ли вы к госслужбе с ИИ?</span>
+                </h2>
+            </div>
+
+            <div id="qz-app">
+                <noscript>
+                    <p class="qz-card">
+                        <span class="lang-kk">Тест жұмыс істеуі үшін браузерде JavaScript қосулы болуы керек.</span>
+                        <span class="lang-ru">Для работы теста в браузере должен быть включён JavaScript.</span>
+                    </p>
+                </noscript>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 px-6 text-center text-sm text-slate-500">
+        <p>&copy; 2026 <span class="lang-kk">Білім қоры мен дәріс материалдары. Барлық құқықтар қорғалған.</span><span class="lang-ru">База знаний и лекционных материалов. Все права защищены.</span></p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/ai-test.js"></script>
+</body>
+</html>
