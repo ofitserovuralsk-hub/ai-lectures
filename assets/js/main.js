@@ -10,13 +10,20 @@ function copyPrompt(button) {
     const successMsg = currentLang === 'ru' ? '✓ Скопировано!' : '✓ Көшірілді!';
 
     navigator.clipboard.writeText(promptText).then(() => {
-        const originalText = button.innerText;
+        if (button.dataset.copied) return; // повторный клик, пока висит «Скопировано»
+        button.dataset.copied = '1';
+
+        // Сохраняем разметку целиком (пары .lang-kk/.lang-ru) и исходные классы,
+        // иначе после копирования кнопка перестаёт переводиться и теряет белый текст
+        const originalHtml = button.innerHTML;
+        const originalClass = button.className;
         button.innerText = successMsg;
         button.classList.add('bg-teal-500', 'text-white');
-        
+
         setTimeout(() => {
-            button.innerText = originalText;
-            button.classList.remove('bg-teal-500', 'text-white');
+            button.innerHTML = originalHtml;
+            button.className = originalClass;
+            delete button.dataset.copied;
         }, 2000);
     }).catch(err => {
         console.error('Ошибка при копировании: ', err);

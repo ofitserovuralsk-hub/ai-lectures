@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ofitserov.kz/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -41,6 +41,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ofitserov.kz/lectures/ai-new-role-gov-lecture.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ofitserov.kz/lectures/ai-praktikum-live-demo.html</loc>
     <lastmod>2026-09-22</lastmod>
     <priority>0.7</priority>
@@ -52,7 +57,7 @@
   </url>
   <url>
     <loc>https://ofitserov.kz/lectures/digital-defense-gov-lecture.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
