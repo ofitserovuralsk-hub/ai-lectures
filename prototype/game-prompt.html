@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Прототип | Конструктор промптов</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/ui.css">
+    <link rel="stylesheet" href="assets/game.css">
+</head>
+<body data-lang="kk">
+    <div class="proto"><span class="lang-kk">Жаңа дизайн прототипі — сайтта әлі жарияланбаған</span><span class="lang-ru">Прототип нового дизайна — на сайте ещё не опубликован</span></div>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="index.html"><i></i><span class="lang-kk">Офицеров / ЖИ</span><span class="lang-ru">Офицеров / ИИ</span></a>
+            <nav class="nav">
+                <a href="index.html#trainers"><span class="lang-kk">Тренажерлер</span><span class="lang-ru">Тренажёры</span></a>
+                <a href="index.html#lectures"><span class="lang-kk">Дәрістер</span><span class="lang-ru">Лекции</span></a>
+                <a href="../ai-test.html"><span class="lang-kk">Тест</span><span class="lang-ru">Тест</span></a>
+                <a href="../videos.html"><span class="lang-kk">Бейнесабақтар</span><span class="lang-ru">Видео</span></a>
+                <a href="../o-lektore.html"><span class="lang-kk">Дәріскер туралы</span><span class="lang-ru">О лекторе</span></a>
+            </nav>
+            <div class="tools">
+                <div class="seg" role="group" aria-label="Тіл / Язык">
+                    <button type="button" data-set-lang="kk">ҚАЗ</button>
+                    <button type="button" data-set-lang="ru">RU</button>
+                </div>
+                <button type="button" class="icon-btn" id="themeBtn" aria-label="Қараңғы тақырып / Тёмная тема">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="wrap game">
+        <div class="game-head">
+            <span class="tag"><span class="lang-kk">Тренажер</span><span class="lang-ru">Тренажёр</span></span>
+            <h2><span class="lang-kk">Промпт құрастырғыш</span><span class="lang-ru">Конструктор промптов</span></h2>
+        </div>
+
+        <section id="intro" class="panel">
+            <p class="lead"><span class="lang-kk">Нашар сұранысқа нашар жауап келеді. R-C-T-O-C формуласы бойынша тапсырма қоюды үйреніңіз.</span><span class="lang-ru">Плохой запрос даёт плохой ответ. Научитесь ставить задачу по формуле R-C-T-O-C.</span></p>
+            <ul class="rules">
+                <li><span class="lang-kk">Жаттығу: үш жұмыс жағдайы, әрқайсысында бес блок таңдайсыз.</span><span class="lang-ru">Тренировка: три рабочие ситуации, в каждой выбираете пять блоков.</span></li>
+                <li><span class="lang-kk">Өз промптыңыз: бес өрісті толтырып, дайын мәтінді көшіріп аласыз.</span><span class="lang-ru">Свой промпт: заполняете пять полей и копируете готовый текст.</span></li>
+                <li><span class="lang-kk">Мұнда нақты ЖИ жоқ, ештеңе ешқайда жіберілмейді.</span><span class="lang-ru">Настоящего ИИ здесь нет, ничего никуда не отправляется.</span></li>
+            </ul>
+            <div class="actions">
+                <button type="button" class="btn btn-primary" id="startBtn"><span class="lang-kk">Жаттығуды бастау</span><span class="lang-ru">Начать тренировку</span></button>
+                <button type="button" class="btn btn-line" id="ownBtn"><span class="lang-kk">Бірден өз промптыма</span><span class="lang-ru">Сразу к своему промпту</span></button>
+            </div>
+        </section>
+
+        <section id="train" hidden>
+            <div class="mission">
+                <div class="meter-top"><span id="missionTitle"></span><span id="missionNo"></span></div>
+                <p id="brief"></p>
+            </div>
+            <ol class="letters" id="letters"></ol>
+            <div class="stage">
+                <div class="prompt-view live" id="preview" aria-live="polite"></div>
+                <div class="side">
+                    <h3 id="ask"></h3>
+                    <div id="options" class="choices"></div>
+                    <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+                    <button type="button" class="btn btn-primary" id="nextBtn" hidden></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="summary" class="panel" hidden></section>
+        <section id="result" class="panel" hidden></section>
+
+        <section id="builder" class="stage" hidden>
+            <div class="side">
+            <label class="field" for="f0"><span><i>R</i><span class="lang-kk">Рөл</span><span class="lang-ru">Роль</span></span>
+                <textarea id="f0" rows="2" data-ph-kk="Мысалы: әкімдіктің ТКШ бөлімінің бас маманы ретінде әрекет ет" data-ph-ru="Например: действуй как главный специалист отдела ЖКХ акимата"></textarea></label>
+            <label class="field" for="f1"><span><i>C</i><span class="lang-kk">Контекст</span><span class="lang-ru">Контекст</span></span>
+                <textarea id="f1" rows="2" data-ph-kk="Дербес деректерсіз жағдай" data-ph-ru="Ситуация без персональных данных"></textarea></label>
+            <label class="field" for="f2"><span><i>T</i><span class="lang-kk">Тапсырма</span><span class="lang-ru">Задача</span></span>
+                <textarea id="f2" rows="2" data-ph-kk="Нақты не істеу керек" data-ph-ru="Что именно сделать"></textarea></label>
+            <label class="field" for="f3"><span><i>O</i><span class="lang-kk">Формат</span><span class="lang-ru">Формат</span></span>
+                <textarea id="f3" rows="2" data-ph-kk="Кесте, хат, 3 блок, көлемі" data-ph-ru="Таблица, письмо, 3 блока, объём"></textarea></label>
+            <label class="field" for="f4"><span><i>C</i><span class="lang-kk">Шектеулер</span><span class="lang-ru">Ограничения</span></span>
+                <textarea id="f4" rows="2" data-ph-kk="Реңк, тілі, не істемеу керек" data-ph-ru="Тон, язык, чего не делать"></textarea></label>
+                <label class="check"><input type="checkbox" id="addQuestions" checked> <span class="lang-kk">Соңына «алдымен сұрақ қой» деп қосу</span><span class="lang-ru">Добавить в конце «сначала задай мне вопросы»</span></label>
+            </div>
+            <div class="side sticky">
+                <div class="meter">
+                    <div class="meter-top"><span><span class="lang-kk">Толықтығы</span><span class="lang-ru">Полнота</span></span><span id="fullText"></span></div>
+                    <div class="bar"><i id="fullBar"></i></div>
+                </div>
+                <div class="prompt-view own" id="ownPreview"></div>
+                <div id="checks" class="feedback" aria-live="polite"></div>
+                <button type="button" class="btn btn-primary" id="copyOwn"><span class="lang-kk">Промптты көшіру</span><span class="lang-ru">Копировать промпт</span></button>
+                <div class="actions">
+                    <button type="button" class="btn btn-line" id="clearBtn"><span class="lang-kk">Тазалау</span><span class="lang-ru">Очистить</span></button>
+                    <button type="button" class="btn btn-line" id="toTrain"><span class="lang-kk">Жаттығу</span><span class="lang-ru">Тренировка</span></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">&copy; 2026 <span class="lang-kk">Офицеров Сергей. Барлық құқықтар қорғалған.</span><span class="lang-ru">Офицеров Сергей. Все права защищены.</span></div>
+    </footer>
+    <script src="assets/ui.js"></script>
+    <script src="assets/game-prompt.js"></script>
+</body>
+</html>

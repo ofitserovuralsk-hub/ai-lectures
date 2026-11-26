@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Прототип | Светофор данных</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/ui.css">
+    <link rel="stylesheet" href="assets/game.css">
+</head>
+<body data-lang="kk">
+    <div class="proto"><span class="lang-kk">Жаңа дизайн прототипі — сайтта әлі жарияланбаған</span><span class="lang-ru">Прототип нового дизайна — на сайте ещё не опубликован</span></div>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="index.html"><i></i><span class="lang-kk">Офицеров / ЖИ</span><span class="lang-ru">Офицеров / ИИ</span></a>
+            <nav class="nav">
+                <a href="index.html#trainers"><span class="lang-kk">Тренажерлер</span><span class="lang-ru">Тренажёры</span></a>
+                <a href="index.html#lectures"><span class="lang-kk">Дәрістер</span><span class="lang-ru">Лекции</span></a>
+                <a href="../ai-test.html"><span class="lang-kk">Тест</span><span class="lang-ru">Тест</span></a>
+                <a href="../videos.html"><span class="lang-kk">Бейнесабақтар</span><span class="lang-ru">Видео</span></a>
+                <a href="../o-lektore.html"><span class="lang-kk">Дәріскер туралы</span><span class="lang-ru">О лекторе</span></a>
+            </nav>
+            <div class="tools">
+                <div class="seg" role="group" aria-label="Тіл / Язык">
+                    <button type="button" data-set-lang="kk">ҚАЗ</button>
+                    <button type="button" data-set-lang="ru">RU</button>
+                </div>
+                <button type="button" class="icon-btn" id="themeBtn" aria-label="Қараңғы тақырып / Тёмная тема">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="wrap game">
+        <div class="game-head">
+            <span class="tag"><span class="lang-kk">Тренажер</span><span class="lang-ru">Тренажёр</span></span>
+            <h2><span class="lang-kk">Деректер бағдаршамы</span><span class="lang-ru">Светофор данных</span></h2>
+        </div>
+
+        <section id="intro" class="panel">
+            <p class="lead"><span class="lang-kk">ЖИ-ге тапсырма бермес бұрын бір сұрақ қойыңыз: бұл деректерді оған беруге бола ма?</span><span class="lang-ru">Прежде чем дать задание ИИ, задайте себе вопрос: можно ли отдавать ему эти данные?</span></p>
+            <ul class="rules">
+                <li><span class="lang-kk">1-раунд: 12 карточканы жасыл, сары және қызыл аймақтарға бөліңіз.</span><span class="lang-ru">Раунд 1: разложите 12 карточек по зелёной, жёлтой и красной зонам.</span></li>
+                <li><span class="lang-kk">2-раунд: тұрғынның өтінішіндегі артық деректерді тауып, жасырыңыз.</span><span class="lang-ru">Раунд 2: найдите и скройте лишние данные в обращении жителя.</span></li>
+                <li><span class="lang-kk">Барлық адамдар, ұйымдар мен нөмірлер ойдан шығарылған.</span><span class="lang-ru">Все люди, организации и номера вымышленные.</span></li>
+            </ul>
+            <div class="actions"><button type="button" class="btn btn-primary" id="startBtn"><span class="lang-kk">Бастау</span><span class="lang-ru">Начать</span></button></div>
+        </section>
+
+        <section id="round1" class="sorter" hidden>
+            <div class="meter">
+                <div class="meter-top"><span><span class="lang-kk">1-раунд: қай аймақ?</span><span class="lang-ru">Раунд 1: какая зона?</span></span><span id="cardNo"></span></div>
+                <div class="bar"><i id="cardBar"></i></div>
+            </div>
+            <div class="datacard" id="card" aria-live="polite"></div>
+            <div class="zones" id="zones">
+                <button type="button" class="zone" data-zone="green"></button>
+                <button type="button" class="zone" data-zone="yellow"></button>
+                <button type="button" class="zone" data-zone="red"></button>
+            </div>
+            <div id="cardFeedback" class="feedback" aria-live="polite" hidden></div>
+            <button type="button" class="btn btn-primary" id="cardNext" hidden></button>
+        </section>
+
+        <section id="round2" class="sorter" hidden>
+            <div class="meter-top"><span><span class="lang-kk">2-раунд: өтінішті иесіздендіріңіз</span><span class="lang-ru">Раунд 2: обезличьте обращение</span></span><span id="pickedCount"></span></div>
+            <p class="hint"><span class="lang-kk">Адамды немесе ұйымды тануға мүмкіндік беретін барлық нәрсені басыңыз. Қайта бассаңыз, белгі алынады. Мәселенің мәні қалуы керек.</span><span class="lang-ru">Нажмите на всё, что позволяет узнать человека или организацию. Повторное нажатие снимает отметку. Суть проблемы должна остаться.</span></p>
+            <div class="letter" id="letter"></div>
+            <div id="letterFeedback" class="feedback" aria-live="polite" hidden></div>
+            <button type="button" class="btn btn-primary" id="checkBtn"><span class="lang-kk">Тексеру</span><span class="lang-ru">Проверить</span></button>
+            <button type="button" class="btn btn-primary" id="finishBtn" hidden><span class="lang-kk">Нәтижені көру →</span><span class="lang-ru">Посмотреть результат →</span></button>
+        </section>
+
+        <section id="result" class="panel" hidden></section>
+    </main>
+
+    <footer>
+        <div class="wrap">&copy; 2026 <span class="lang-kk">Офицеров Сергей. Барлық құқықтар қорғалған.</span><span class="lang-ru">Офицеров Сергей. Все права защищены.</span></div>
+    </footer>
+    <script src="assets/ui.js"></script>
+    <script src="assets/game-data.js"></script>
+</body>
+</html>

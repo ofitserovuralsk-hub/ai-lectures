@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Прототип | Звонок «от руководителя»</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/ui.css">
+    <link rel="stylesheet" href="assets/game.css">
+</head>
+<body data-lang="kk">
+    <div class="proto"><span class="lang-kk">Жаңа дизайн прототипі — сайтта әлі жарияланбаған</span><span class="lang-ru">Прототип нового дизайна — на сайте ещё не опубликован</span></div>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="index.html"><i></i><span class="lang-kk">Офицеров / ЖИ</span><span class="lang-ru">Офицеров / ИИ</span></a>
+            <nav class="nav">
+                <a href="index.html#trainers"><span class="lang-kk">Тренажерлер</span><span class="lang-ru">Тренажёры</span></a>
+                <a href="index.html#lectures"><span class="lang-kk">Дәрістер</span><span class="lang-ru">Лекции</span></a>
+                <a href="../ai-test.html"><span class="lang-kk">Тест</span><span class="lang-ru">Тест</span></a>
+                <a href="../videos.html"><span class="lang-kk">Бейнесабақтар</span><span class="lang-ru">Видео</span></a>
+                <a href="../o-lektore.html"><span class="lang-kk">Дәріскер туралы</span><span class="lang-ru">О лекторе</span></a>
+            </nav>
+            <div class="tools">
+                <div class="seg" role="group" aria-label="Тіл / Язык">
+                    <button type="button" data-set-lang="kk">ҚАЗ</button>
+                    <button type="button" data-set-lang="ru">RU</button>
+                </div>
+                <button type="button" class="icon-btn" id="themeBtn" aria-label="Қараңғы тақырып / Тёмная тема">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="wrap game">
+        <div class="game-head">
+            <span class="tag"><span class="lang-kk">Тренажер</span><span class="lang-ru">Тренажёр</span></span>
+            <h2><span class="lang-kk">«Басшыдан» қоңырау</span><span class="lang-ru">Звонок «от руководителя»</span></h2>
+        </div>
+
+        <section id="intro" class="panel">
+            <p class="lead"><span class="lang-kk">Жұма, 17:40. Сіз басқарманың бас маманысыз. Кабинетте жалғызсыз, телефон шырылдайды: экранда — «Басқарма басшысы».</span><span class="lang-ru">Пятница, 17:40. Вы главный специалист управления. В кабинете никого, звонит телефон: на экране — «Руководитель управления».</span></p>
+            <ul class="rules">
+                <li><span class="lang-kk">Алты шешім. Әрқайсысына түсіндірме беріледі.</span><span class="lang-ru">Шесть решений. После каждого — разбор.</span></li>
+                <li><span class="lang-kk">Нақты өмірдегідей, сізді асықтырады. Таймерді өшіруге болады.</span><span class="lang-ru">Вас будут торопить, как в жизни. Таймер можно отключить.</span></li>
+                <li><span class="lang-kk">Жағдай ойдан шығарылған; нақты адамдар мен реквизиттер жоқ.</span><span class="lang-ru">Ситуация вымышленная, настоящих людей и реквизитов в ней нет.</span></li>
+            </ul>
+            <label class="check"><input type="checkbox" id="timerOn" checked> <span class="lang-kk">Таймермен ойнау</span><span class="lang-ru">Играть с таймером</span></label>
+            <div class="actions">
+                <button type="button" class="btn btn-primary" id="startBtn"><span class="lang-kk">Бастау</span><span class="lang-ru">Начать</span></button>
+            </div>
+        </section>
+
+        <section id="play" class="stage" hidden>
+            <div class="phone">
+                <div class="caller">
+                    <div class="avatar" aria-hidden="true">?</div>
+                    <div>
+                        <b><span class="lang-kk">Басқарма басшысы</span><span class="lang-ru">Руководитель управления</span></b>
+                        <small id="channel"></small>
+                    </div>
+                    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="chat" id="chat" aria-live="polite"></div>
+            </div>
+            <div class="side">
+                <div class="meter">
+                    <div class="meter-top"><span><span class="lang-kk">Қауіп деңгейі</span><span class="lang-ru">Уровень риска</span></span><span id="stepNo"></span></div>
+                    <div class="bar"><i id="riskBar"></i></div>
+                </div>
+                <div class="timer" id="timer"><div class="bar"><i id="timeBar"></i></div><small id="timeText"></small></div>
+                <div id="choices" class="choices"></div>
+                <div id="feedback" class="feedback" hidden></div>
+                <button type="button" class="btn btn-primary" id="nextBtn" hidden></button>
+            </div>
+        </section>
+
+        <section id="result" class="panel" hidden></section>
+    </main>
+
+    <footer>
+        <div class="wrap">&copy; 2026 <span class="lang-kk">Офицеров Сергей. Барлық құқықтар қорғалған.</span><span class="lang-ru">Офицеров Сергей. Все права защищены.</span></div>
+    </footer>
+    <script src="assets/ui.js"></script>
+    <script src="assets/game-call.js"></script>
+</body>
+</html>
