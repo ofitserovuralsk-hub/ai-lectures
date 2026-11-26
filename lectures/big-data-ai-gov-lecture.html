@@ -21,42 +21,44 @@
     <meta name="twitter:description" content="Big Data өңдеу, әлеуметтік төлемдердегі алаяқтықты анықтау, сұранысты болжау, аналитиканың 4 деңгейі және интерактивті дашбордтар.">
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="../assets/css/lecture.css">
-    <style>
-        .gradient-header {
-            background: linear-gradient(135deg, #1A237E 0%, #00BFA5 100%);
-        }
-    </style>
     <link rel="stylesheet" href="../assets/css/tailwind.css">
+    <link rel="stylesheet" href="../prototype/assets/ui.css">
+    <link rel="stylesheet" href="../prototype/assets/lecture-v2.css">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('portal_theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
 </head>
 <body class="antialiased overflow-x-hidden" data-lang="kk">
 
-    <!-- Верхняя панель навигации -->
-    <div class="bg-indigo-950 border-b border-indigo-800 py-3 px-6 text-sm text-white sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="../index.html#lectures" class="hover:text-amber-400 font-semibold flex items-center gap-1 transition-colors">
-                ← <span class="lang-kk">Дәрістер каталогына оралу</span><span class="lang-ru">Вернуться к каталогу лекций</span>
-            </a>
-            
-            <div class="flex items-center gap-4">
-                <span class="opacity-60 hidden sm:inline">
-                    <span class="lang-kk">Бөлім: Аналитика & Big Data</span><span class="lang-ru">Раздел: Аналитика & Big Data</span>
-                </span>
-
-                <!-- Языковой переключатель -->
-                <div class="inline-flex items-center bg-indigo-900/80 p-1 rounded-xl border border-indigo-700/60 text-sm">
-                    <button onclick="setLanguage('kk')" id="btn-lang-kk" class="px-3 py-1 rounded-lg transition-all text-indigo-950 bg-amber-400 font-bold shadow">
-                        ҚАЗ
-                    </button>
-                    <button onclick="setLanguage('ru')" id="btn-lang-ru" class="px-3 py-1 rounded-lg transition-all text-indigo-200 hover:text-white">
-                        RU
-                    </button>
+    <!-- shell:top -->
+    <div class="proto"><span class="lang-kk">Жаңа дизайн прототипі — сайтта әлі жарияланбаған</span><span class="lang-ru">Прототип нового дизайна — на сайте ещё не опубликован</span></div>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="../prototype/index.html"><i></i><span class="lang-kk">Офицеров / ЖИ</span><span class="lang-ru">Офицеров / ИИ</span></a>
+            <nav class="nav">
+                <a href="../prototype/index.html#trainers"><span class="lang-kk">Тренажерлер</span><span class="lang-ru">Тренажёры</span></a>
+                <a href="../prototype/index.html#lectures"><span class="lang-kk">Дәрістер</span><span class="lang-ru">Лекции</span></a>
+                <a href="../ai-test.html"><span class="lang-kk">Тест</span><span class="lang-ru">Тест</span></a>
+                <a href="../videos.html"><span class="lang-kk">Бейнесабақтар</span><span class="lang-ru">Видео</span></a>
+                <a href="../o-lektore.html"><span class="lang-kk">Дәріскер туралы</span><span class="lang-ru">О лекторе</span></a>
+            </nav>
+            <div class="tools">
+                <div class="seg" role="group" aria-label="Тіл / Язык">
+                    <button type="button" data-set-lang="kk">ҚАЗ</button>
+                    <button type="button" data-set-lang="ru">RU</button>
                 </div>
+                <button type="button" class="icon-btn" id="themeBtn" aria-label="Қараңғы тақырып / Тёмная тема">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
             </div>
         </div>
-    </div>
+    </header>
+    <!-- /shell:top -->
 
-    <!-- Хедер статьи -->
-    <header class="gradient-header text-white py-14 px-6 text-center shadow-xl relative">
+    <div class="lec-hero">
+        <div class="wrap">
+            <p class="crumbs">
+                <a href="../prototype/index.html#lectures"><span class="lang-kk">← Барлық дәрістер</span><span class="lang-ru">← Все лекции</span></a>
+                <span><span class="lang-kk">Бөлім: Аналитика & Big Data</span><span class="lang-ru">Раздел: Аналитика & Big Data</span></span>
+            </p>
         <div class="max-w-4xl mx-auto">
             <div class="inline-block bg-amber-400 text-indigo-950 font-bold px-4 py-1 rounded-full text-sm uppercase tracking-widest mb-4 shadow-sm">
                 <span class="lang-kk">Интерактивті дәріс</span>
@@ -77,15 +79,25 @@
                 <span class="bg-teal-900/60 px-3 py-1.5 rounded-lg border border-teal-700/50">📊 <span class="lang-kk">Big Data & Аналитика</span><span class="lang-ru">Big Data & Аналитика</span></span>
             </div>
         </div>
-    </header>
+            <details class="toc">
+                <summary><span class="lang-kk">Мазмұны</span><span class="lang-ru">Содержание</span> · 5</summary>
+                <ol>
+                    <li><a href="#s1"><span class="lang-kk">1. Кіріспе және негізгі концепциялар</span><span class="lang-ru">1. Введение и основные концепции</span></a></li>
+                    <li><a href="#s2"><span class="lang-kk">💡 Практикалық мысалдар: ЖИ үлкен деректерді қалай өңдейді</span><span class="lang-ru">💡 Практические примеры: Как ИИ обрабатывает Big Data</span></a></li>
+                    <li><a href="#s3"><span class="lang-kk">Аналитиканың 4 деңгейі және жұмыс механизмі</span><span class="lang-ru">4 уровня аналитики и механизм работы</span></a></li>
+                    <li><a href="#s4"><span class="lang-kk">Мемлекеттік органда ЖИ-ді енгізудің 5 қадамы</span><span class="lang-ru">5 шагов внедрения ИИ в госоргане</span></a></li>
+                    <li><a href="#s5"><span class="lang-kk">Практикалық Интерактивті Блок</span><span class="lang-ru">Практический Интерактивный Блок</span></a></li>
+                </ol>
+            </details>
+        </div>
+    </div>
 
-    <!-- Основной контент страницы -->
-    <main class="container mx-auto px-4 py-12 max-w-6xl">
+    <main class="wrap lec-main">
 
         <!-- БЛОК 1: КІРІСПЕ ЖӘНЕ НЕГІЗГІ КОНЦЕПЦИЯЛАР -->
         <section class="mb-16">
             <div class="card p-8 border-l-8 border-[#1A237E]">
-                <h2 class="text-2xl font-bold mb-4 text-[#1A237E] flex items-center">
+                <h2 id="s1" class="text-2xl font-bold mb-4 text-[#1A237E] flex items-center">
                     <span class="mr-3">🚀</span> 
                     <span class="lang-kk">1. Кіріспе және негізгі концепциялар</span>
                     <span class="lang-ru">1. Введение и основные концепции</span>
@@ -125,7 +137,7 @@
 
         <!-- БЛОК 2: ПРАКТИЧЕСКИЕ ПРИМЕРЫ -->
         <section class="mb-16">
-            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center tracking-wide text-[#1A237E]">
+            <h2 id="s2" class="text-2xl md:text-3xl font-bold mb-8 text-center tracking-wide text-[#1A237E]">
                 <span class="lang-kk">💡 Практикалық мысалдар: ЖИ үлкен деректерді қалай өңдейді</span>
                 <span class="lang-ru">💡 Практические примеры: Как ИИ обрабатывает Big Data</span>
             </h2>
@@ -196,7 +208,7 @@
         <!-- БЛОК 3: ТЕХНОЛОГИЯ И ВИДЫ АНАЛИТИКИ -->
 <section class="mb-16">
     <div class="card p-8 border-l-8 border-teal-500">
-        <h2 class="text-2xl font-bold mb-6 text-indigo-950 flex items-center">
+        <h2 id="s3" class="text-2xl font-bold mb-6 text-indigo-950 flex items-center">
             <span class="mr-3">⚙️</span> 
             <span class="lang-kk">Аналитиканың 4 деңгейі және жұмыс механизмі</span>
             <span class="lang-ru">4 уровня аналитики и механизм работы</span>
@@ -285,7 +297,7 @@
 
 <!-- БЛОК 4: ВНЕДРЕНИЕ И ШАГИ -->
 <section class="mb-16">
-    <h2 class="text-2xl font-bold mb-6 text-[#1A237E] flex items-center">
+    <h2 id="s4" class="text-2xl font-bold mb-6 text-[#1A237E] flex items-center">
         <span class="mr-3">🗺️</span> 
         <span class="lang-kk">Мемлекеттік органда ЖИ-ді енгізудің 5 қадамы</span>
         <span class="lang-ru">5 шагов внедрения ИИ в госоргане</span>
@@ -336,7 +348,7 @@
                 <span class="bg-teal-700 text-white font-bold px-4 py-1 rounded-full text-sm uppercase tracking-widest shadow-sm">
                     <span class="lang-kk">Өз бетінше тексеру</span><span class="lang-ru">Самостоятельная проверка</span>
                 </span>
-                <h2 class="text-2xl md:text-3xl font-extrabold mt-3 text-teal-950">
+                <h2 id="s5" class="text-2xl md:text-3xl font-extrabold mt-3 text-teal-950">
                     📊 <span class="lang-kk">Практикалық Интерактивті Блок</span>
                     <span class="lang-ru">Практический Интерактивный Блок</span>
                 </h2>
@@ -384,7 +396,7 @@
     </main>
 
     <!-- Футер страницы -->
-    <footer class="bg-indigo-950 text-white py-10 px-6 text-center text-sm border-t border-indigo-900">
+    <section class="closing wrap">
         <div class="max-w-4xl mx-auto">
             <p class="text-slate-400 mb-2">
                 &copy; 2026 <span class="lang-kk">Сандық коммуникациялар & ЖИ білім порталы. Барлық құқықтар қорғалған.</span>
@@ -395,7 +407,14 @@
                 <span class="lang-ru">Предназначено для государственных служащих и депутатов маслихатов Республики Казахстан.</span>
             </p>
         </div>
+    </section>
+
+    <!-- shell:bottom -->
+    <div class="ornament" aria-hidden="true"></div>
+    <footer>
+        <div class="wrap">&copy; 2026 <span class="lang-kk">Офицеров Сергей. Барлық құқықтар қорғалған.</span><span class="lang-ru">Офицеров Сергей. Все права защищены.</span></div>
     </footer>
+    <!-- /shell:bottom -->
 
     <!-- Плавающая кнопка «наверх» (логика — initBackToTop() в assets/js/main.js) -->
     <button type="button" id="backToTop" class="back-to-top" aria-label="Жоғары">
@@ -405,5 +424,6 @@
     </button>
 
     <script src="../assets/js/main.js"></script>
+    <script src="../prototype/assets/ui.js"></script>
 </body>
 </html>

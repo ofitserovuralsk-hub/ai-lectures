@@ -5,12 +5,22 @@
         set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* приватный режим */ } }
     };
 
-    function setLang(lang) {
-        document.body.dataset.lang = lang;
-        document.documentElement.lang = lang;
-        store.set('portal_lang', lang);
+    function syncLangButtons(lang) {
         document.querySelectorAll('[data-set-lang]').forEach(b =>
             b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    }
+
+    function setLang(lang) {
+        // На страницах лекций подключён main.js: язык меняем через него,
+        // чтобы сработало событие languageChanged (подписи диаграмм и заголовок вкладки)
+        if (typeof window.setLanguage === 'function') {
+            window.setLanguage(lang);
+        } else {
+            document.body.dataset.lang = lang;
+            document.documentElement.lang = lang;
+            store.set('portal_lang', lang);
+        }
+        syncLangButtons(lang);
         document.querySelectorAll('[data-ph-kk]').forEach(el => {
             el.placeholder = el.getAttribute('data-ph-' + lang);
             el.setAttribute('aria-label', el.placeholder);

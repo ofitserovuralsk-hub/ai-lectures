@@ -22,43 +22,48 @@
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="../assets/css/lecture.css">
     <style>
-        .gradient-header { background: linear-gradient(135deg, #7C2D12 0%, #B45309 55%, #D97706 100%); }
         .module-nav a { transition: all .2s; }
         .module-nav a:hover { transform: translateY(-2px); }
         .raw-data { background:#0F172A0d; }
     </style>
     <link rel="stylesheet" href="../assets/css/tailwind.css">
+    <link rel="stylesheet" href="../prototype/assets/ui.css">
+    <link rel="stylesheet" href="../prototype/assets/lecture-v2.css">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('portal_theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
 </head>
 <body class="antialiased overflow-x-hidden" data-lang="kk">
 
-    <!-- Навигационная панель -->
-    <div class="bg-indigo-950 border-b border-indigo-800 py-3 px-6 text-sm text-white sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="../index.html#lectures" class="hover:text-amber-400 font-semibold flex items-center gap-2 transition-colors">
-                <span class="lang-kk">← Дәрістер каталогына оралу</span>
-                <span class="lang-ru">← Вернуться к каталогу лекций</span>
-            </a>
-
-            <div class="flex items-center gap-4">
-                <span class="opacity-60 hidden sm:inline">
-                    <span class="lang-kk">Бөлім: Практикум & Дайын промпттар</span>
-                    <span class="lang-ru">Раздел: Практикум & Готовые промпты</span>
-                </span>
-                <!-- Переключатель языков -->
-                <div class="inline-flex items-center bg-indigo-900/80 p-1 rounded-xl border border-indigo-700/60 text-sm">
-                    <button onclick="setLanguage('kk')" id="btn-lang-kk" class="px-3 py-1 rounded-lg transition-all text-indigo-950 bg-amber-400 font-bold shadow">
-                        ҚАЗ
-                    </button>
-                    <button onclick="setLanguage('ru')" id="btn-lang-ru" class="px-3 py-1 rounded-lg transition-all text-indigo-200 hover:text-white">
-                        RU
-                    </button>
+    <!-- shell:top -->
+    <div class="proto"><span class="lang-kk">Жаңа дизайн прототипі — сайтта әлі жарияланбаған</span><span class="lang-ru">Прототип нового дизайна — на сайте ещё не опубликован</span></div>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="../prototype/index.html"><i></i><span class="lang-kk">Офицеров / ЖИ</span><span class="lang-ru">Офицеров / ИИ</span></a>
+            <nav class="nav">
+                <a href="../prototype/index.html#trainers"><span class="lang-kk">Тренажерлер</span><span class="lang-ru">Тренажёры</span></a>
+                <a href="../prototype/index.html#lectures"><span class="lang-kk">Дәрістер</span><span class="lang-ru">Лекции</span></a>
+                <a href="../ai-test.html"><span class="lang-kk">Тест</span><span class="lang-ru">Тест</span></a>
+                <a href="../videos.html"><span class="lang-kk">Бейнесабақтар</span><span class="lang-ru">Видео</span></a>
+                <a href="../o-lektore.html"><span class="lang-kk">Дәріскер туралы</span><span class="lang-ru">О лекторе</span></a>
+            </nav>
+            <div class="tools">
+                <div class="seg" role="group" aria-label="Тіл / Язык">
+                    <button type="button" data-set-lang="kk">ҚАЗ</button>
+                    <button type="button" data-set-lang="ru">RU</button>
                 </div>
+                <button type="button" class="icon-btn" id="themeBtn" aria-label="Қараңғы тақырып / Тёмная тема">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
             </div>
         </div>
-    </div>
+    </header>
+    <!-- /shell:top -->
 
-    <!-- Шапка страницы -->
-    <header class="gradient-header text-white py-16 px-6 text-center shadow-xl relative">
+    <div class="lec-hero">
+        <div class="wrap">
+            <p class="crumbs">
+                <a href="../prototype/index.html#lectures"><span class="lang-kk">← Барлық дәрістер</span><span class="lang-ru">← Все лекции</span></a>
+                <span><span class="lang-kk">Бөлім: Практикум & Дайын промпттар</span> <span class="lang-ru">Раздел: Практикум & Готовые промпты</span></span>
+            </p>
         <div class="max-w-4xl mx-auto">
             <div class="inline-block bg-yellow-400 text-indigo-950 font-bold px-4 py-1 rounded-full text-sm uppercase tracking-widest mb-4">
                 <span class="lang-kk">🔥 Бүгіннен бастап жұмысыңызда қолданыңыз</span>
@@ -79,9 +84,10 @@
                 </a>
             </div>
         </div>
-    </header>
+        </div>
+    </div>
 
-    <main class="container mx-auto px-4 py-12 max-w-6xl">
+    <main class="wrap lec-main">
 
         <!-- Почему это полезно -->
         <section class="mb-14">
@@ -639,7 +645,7 @@
 
     </main>
 
-    <footer class="bg-indigo-950 text-white py-12 px-6 text-center border-t border-indigo-900">
+    <section class="closing wrap">
         <div class="max-w-3xl mx-auto">
             <h2 class="text-2xl font-bold mb-3">
                 <span class="lang-kk">Бүгіннен бастап өз жұмысыңызда қолданыңыз</span>
@@ -650,12 +656,19 @@
                 <span class="lang-ru">Скопируйте нужный промпт и подставьте свои данные — всё готово к применению в реальной работе.</span>
             </p>
             <div class="flex flex-wrap justify-center gap-3">
-                <a href="../index.html#lectures" class="inline-block bg-transparent border border-indigo-700 text-white font-semibold px-8 py-4 rounded-full text-base uppercase tracking-wider hover:bg-indigo-900 transition-all">
+                <a href="../prototype/index.html#lectures" class="inline-block bg-transparent border border-indigo-700 text-white font-semibold px-8 py-4 rounded-full text-base uppercase tracking-wider hover:bg-indigo-900 transition-all">
                     <span class="lang-kk">Каталогқа оралу</span><span class="lang-ru">Вернуться в каталог</span>
                 </a>
             </div>
         </div>
+    </section>
+
+    <!-- shell:bottom -->
+    <div class="ornament" aria-hidden="true"></div>
+    <footer>
+        <div class="wrap">&copy; 2026 <span class="lang-kk">Офицеров Сергей. Барлық құқықтар қорғалған.</span><span class="lang-ru">Офицеров Сергей. Все права защищены.</span></div>
     </footer>
+    <!-- /shell:bottom -->
 
     <!-- Плавающая кнопка «наверх» (логика — initBackToTop() в assets/js/main.js) -->
     <button type="button" id="backToTop" class="back-to-top" aria-label="Жоғары">
@@ -665,5 +678,6 @@
     </button>
 
     <script src="../assets/js/main.js"></script>
+    <script src="../prototype/assets/ui.js"></script>
 </body>
 </html>

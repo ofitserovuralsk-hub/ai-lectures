@@ -23,46 +23,48 @@
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="../assets/css/lecture.css">
     <style>
-        .gradient-header {
-            background: linear-gradient(135deg, #1A237E 0%, #0D47A1 50%, #1565C0 100%);
-        }
         .timeline-badge {
             background: linear-gradient(135deg, #1A237E 0%, #00BFA5 100%);
         }
     </style>
     <link rel="stylesheet" href="../assets/css/tailwind.css">
+    <link rel="stylesheet" href="../prototype/assets/ui.css">
+    <link rel="stylesheet" href="../prototype/assets/lecture-v2.css">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('portal_theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
 </head>
 <body class="antialiased overflow-x-hidden" data-lang="kk">
 
-    <!-- Навигационная панель с переключателем языка -->
-    <div class="bg-indigo-950 border-b border-indigo-800 py-3 px-6 text-sm text-white sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="../index.html#lectures" class="hover:text-amber-400 font-semibold flex items-center gap-2 transition-colors">
-                <span class="lang-kk">← Дәрістер каталогына оралу</span>
-                <span class="lang-ru">← Вернуться к каталогу лекций</span>
-            </a>
-            
-            <div class="flex items-center gap-4">
-                <span class="opacity-60 hidden sm:inline">
-                    <span class="lang-kk">Бөлім: Мемлекеттік сектор & Мәслихаттар</span>
-                    <span class="lang-ru">Раздел: Госсектор & Маслихаты</span>
-                </span>
-                
-                <!-- Переключатель языков -->
-                <div class="inline-flex items-center bg-indigo-900/80 p-1 rounded-xl border border-indigo-700/60 text-sm">
-                    <button onclick="setLanguage('kk')" id="btn-lang-kk" class="px-3 py-1 rounded-lg transition-all text-indigo-950 bg-amber-400 font-bold shadow">
-                        ҚАЗ
-                    </button>
-                    <button onclick="setLanguage('ru')" id="btn-lang-ru" class="px-3 py-1 rounded-lg transition-all text-indigo-200 hover:text-white">
-                        RU
-                    </button>
+    <!-- shell:top -->
+    <div class="proto"><span class="lang-kk">Жаңа дизайн прототипі — сайтта әлі жарияланбаған</span><span class="lang-ru">Прототип нового дизайна — на сайте ещё не опубликован</span></div>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="../prototype/index.html"><i></i><span class="lang-kk">Офицеров / ЖИ</span><span class="lang-ru">Офицеров / ИИ</span></a>
+            <nav class="nav">
+                <a href="../prototype/index.html#trainers"><span class="lang-kk">Тренажерлер</span><span class="lang-ru">Тренажёры</span></a>
+                <a href="../prototype/index.html#lectures"><span class="lang-kk">Дәрістер</span><span class="lang-ru">Лекции</span></a>
+                <a href="../ai-test.html"><span class="lang-kk">Тест</span><span class="lang-ru">Тест</span></a>
+                <a href="../videos.html"><span class="lang-kk">Бейнесабақтар</span><span class="lang-ru">Видео</span></a>
+                <a href="../o-lektore.html"><span class="lang-kk">Дәріскер туралы</span><span class="lang-ru">О лекторе</span></a>
+            </nav>
+            <div class="tools">
+                <div class="seg" role="group" aria-label="Тіл / Язык">
+                    <button type="button" data-set-lang="kk">ҚАЗ</button>
+                    <button type="button" data-set-lang="ru">RU</button>
                 </div>
+                <button type="button" class="icon-btn" id="themeBtn" aria-label="Қараңғы тақырып / Тёмная тема">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
             </div>
         </div>
-    </div>
+    </header>
+    <!-- /shell:top -->
 
-    <!-- Шапка страницы -->
-    <header class="gradient-header text-white py-16 px-6 text-center shadow-xl relative">
+    <div class="lec-hero">
+        <div class="wrap">
+            <p class="crumbs">
+                <a href="../prototype/index.html#lectures"><span class="lang-kk">← Барлық дәрістер</span><span class="lang-ru">← Все лекции</span></a>
+                <span><span class="lang-kk">Бөлім: Мемлекеттік сектор & Мәслихаттар</span> <span class="lang-ru">Раздел: Госсектор & Маслихаты</span></span>
+            </p>
         <div class="max-w-4xl mx-auto">
             <div class="inline-block bg-yellow-400 text-indigo-950 font-bold px-4 py-1 rounded-full text-sm uppercase tracking-widest mb-4">
                 <span class="lang-kk">Мастер-скрипт & Практикум</span>
@@ -77,14 +79,27 @@
                 <span class="lang-ru">Мастерство цифровых коммуникаций в эпоху e-Otinish: от снятия информационного цунами до работы с ИИ-ассистентом.</span>
             </p>
         </div>
-    </header>
+            <details class="toc">
+                <summary><span class="lang-kk">Мазмұны</span><span class="lang-ru">Содержание</span> · 7</summary>
+                <ol>
+                    <li><a href="#s1"><span class="lang-kk">Цифрлық өтініштердің өсуі</span><span class="lang-ru">Рост цифровых обращений</span></a></li>
+                    <li><a href="#s2"><span class="lang-kk">Уақыт шығыны: Адам vs ЖИ</span><span class="lang-ru">Затраты времени: Человек vs ИИ</span></a></li>
+                    <li><a href="#s3"><span class="lang-kk">Цифрлық ойлау: ЖИ-дің 3 метафорасы</span><span class="lang-ru">Цифровое мышление: 3 метафоры ИИ</span></a></li>
+                    <li><a href="#s4"><span class="lang-kk">📅 ЖИ-ассистенті бар депутаттың 1 күні</span><span class="lang-ru">📅 1 день из жизни депутата с ИИ-ассистентом</span></a></li>
+                    <li><a href="#s5"><span class="lang-kk">📚 Пайдалы промпттар (Депутат кітапханасы)</span><span class="lang-ru">📚 Полезные промпты (Библиотека депутата)</span></a></li>
+                    <li><a href="#s6"><span class="lang-kk">Тұзақтар мен цифрлық гигиена</span><span class="lang-ru">Ловушки и цифровая гигиена</span></a></li>
+                    <li><a href="#s7"><span class="lang-kk">Депутатқа арналған тәуекелдер матрицасы</span><span class="lang-ru">Матрица рисков для депутата</span></a></li>
+                </ol>
+            </details>
+        </div>
+    </div>
 
-    <main class="container mx-auto px-4 py-12 max-w-6xl">
+    <main class="wrap lec-main">
 
         <!-- БЛОК 1: ИНФОРМАЦИОННОЕ ЦУНАМИ И ЭФФЕКТИВНОСТЬ -->
         <section class="mb-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div class="card p-8 border-l-8 border-[#1A237E]">
-                <h2 class="text-2xl font-bold mb-4 text-[#1A237E] flex items-center">
+                <h2 id="s1" class="text-2xl font-bold mb-4 text-[#1A237E] flex items-center">
                     <span class="mr-3">📈</span> 
                     <span class="lang-kk">Цифрлық өтініштердің өсуі</span>
                     <span class="lang-ru">Рост цифровых обращений</span>
@@ -99,7 +114,7 @@
             </div>
 
             <div class="card p-8 border-l-8 border-[#00BFA5]">
-                <h2 class="text-2xl font-bold mb-4 text-[#1A237E] flex items-center">
+                <h2 id="s2" class="text-2xl font-bold mb-4 text-[#1A237E] flex items-center">
                     <span class="mr-3">⚡</span> 
                     <span class="lang-kk">Уақыт шығыны: Адам vs ЖИ</span>
                     <span class="lang-ru">Затраты времени: Человек vs ИИ</span>
@@ -116,7 +131,7 @@
 
         <!-- БЛОК 2: МЕНТАЛЬНЫЙ СДВИГ — 3 МЕТАФОРЫ -->
         <section class="mb-16">
-            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center tracking-wide text-[#1A237E]">
+            <h2 id="s3" class="text-2xl md:text-3xl font-bold mb-8 text-center tracking-wide text-[#1A237E]">
                 <span class="lang-kk">Цифрлық ойлау: ЖИ-дің 3 метафорасы</span>
                 <span class="lang-ru">Цифровое мышление: 3 метафоры ИИ</span>
             </h2>
@@ -160,7 +175,7 @@
                 <div class="border-b border-indigo-800 pb-6 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
                         <span class="bg-[#FFD600] text-indigo-950 text-sm font-bold px-3 py-1 rounded-full uppercase">Сквозной кейс</span>
-                        <h2 class="text-2xl md:text-4xl font-extrabold mt-2 text-white">
+                        <h2 id="s4" class="text-2xl md:text-4xl font-extrabold mt-2 text-white">
                             <span class="lang-kk">📅 ЖИ-ассистенті бар депутаттың 1 күні</span>
                             <span class="lang-ru">📅 1 день из жизни депутата с ИИ-ассистентом</span>
                         </h2>
@@ -337,7 +352,7 @@
 
         <!-- БЛОК 4: БИБЛИОТЕКА «ПОЛЕЗНЫЕ ПРОМПТЫ» -->
         <section class="mb-16">
-            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center tracking-wide text-[#1A237E]">
+            <h2 id="s5" class="text-2xl md:text-3xl font-bold mb-8 text-center tracking-wide text-[#1A237E]">
                 <span class="lang-kk">📚 Пайдалы промпттар (Депутат кітапханасы)</span>
                 <span class="lang-ru">📚 Полезные промпты (Библиотека депутата)</span>
             </h2>
@@ -449,7 +464,7 @@
         <!-- БЛОК 5: ЦИФРОВАЯ ГИГИЕНА И БЕЗОПАСНОСТЬ -->
         <section class="mb-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div class="card p-8 border-l-8 border-red-600">
-                <h2 class="text-2xl font-bold mb-4 text-red-600 flex items-center">
+                <h2 id="s6" class="text-2xl font-bold mb-4 text-red-600 flex items-center">
                     <span class="mr-3">⚠️</span> 
                     <span class="lang-kk">Тұзақтар мен цифрлық гигиена</span>
                     <span class="lang-ru">Ловушки и цифровая гигиена</span>
@@ -489,7 +504,7 @@
             </div>
 
             <div class="card p-8">
-                <h2 class="text-2xl font-bold mb-4 text-[#1A237E]">
+                <h2 id="s7" class="text-2xl font-bold mb-4 text-[#1A237E]">
                     <span class="lang-kk">Депутатқа арналған тәуекелдер матрицасы</span>
                     <span class="lang-ru">Матрица рисков для депутата</span>
                 </h2>
@@ -502,7 +517,7 @@
     </main>
 
     <!-- Футер -->
-    <footer class="bg-gray-900 text-white py-12 px-6 text-center">
+    <section class="closing wrap">
         <div class="max-w-3xl mx-auto">
             <h2 class="text-2xl font-bold mb-3">
                 <span class="lang-kk">«Депутаттың цифрлық портфелі»</span>
@@ -521,7 +536,14 @@
                 <span class="lang-ru">&copy; 2026 Программа цифровизации Маслихатов Республики Казахстан. Для профессионального использования.</span>
             </div>
         </div>
+    </section>
+
+    <!-- shell:bottom -->
+    <div class="ornament" aria-hidden="true"></div>
+    <footer>
+        <div class="wrap">&copy; 2026 <span class="lang-kk">Офицеров Сергей. Барлық құқықтар қорғалған.</span><span class="lang-ru">Офицеров Сергей. Все права защищены.</span></div>
     </footer>
+    <!-- /shell:bottom -->
 
     <!-- Логика скриптов и Chart.js -->
     <!-- Плавающая кнопка «наверх» (логика — initBackToTop() в assets/js/main.js) -->
@@ -532,6 +554,7 @@
     </button>
 
     <script src="../assets/js/main.js"></script>
+    <script src="../prototype/assets/ui.js"></script>
     <script>
         let growthChart, efficiencyChart, riskChart;
 

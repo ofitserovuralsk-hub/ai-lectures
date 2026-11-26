@@ -46,9 +46,9 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+/* scroll-behavior здесь не задаём: на лекциях прокруткой управляет scrollToY() из main.js */
+section[id] { scroll-margin-top: 80px; }
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
