@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Артық қадамды алып таста | Убери лишний шаг | Офицеров Сергей</title>
+    <meta name="description" content="Тренажёр по дебюрократизации: найдите лишние шаги в процедуре и сократите её срок.">
+    <meta property="og:url" content="https://ofitserov.kz/trainers/steps.html">
+    <meta property="og:site_name" content="Офицеров Сергей">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Убери лишний шаг | Офицеров Сергей">
+    <meta property="og:description" content="Тренажёр по дебюрократизации: найдите лишние шаги в процедуре и сократите её срок.">
+    <meta property="og:image" content="https://ofitserov.kz/assets/images/lector.jpg">
+    <link rel="canonical" href="https://ofitserov.kz/trainers/steps.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="../assets/css/ui.css">
+    <link rel="stylesheet" href="../assets/css/game.css">
+</head>
+<body data-lang="kk">
+    <!-- shell:top -->
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="../index.html"><i></i><span class="lang-kk">Офицеров / ЖИ</span><span class="lang-ru">Офицеров / ИИ</span></a>
+            <nav class="nav">
+                <a href="../index.html#trainers"><span class="lang-kk">Тренажерлер</span><span class="lang-ru">Тренажёры</span></a>
+                <a href="../index.html#lectures"><span class="lang-kk">Дәрістер</span><span class="lang-ru">Лекции</span></a>
+                <a href="../ai-test.html"><span class="lang-kk">Тест</span><span class="lang-ru">Тест</span></a>
+                <a href="../videos.html"><span class="lang-kk">Бейнесабақтар</span><span class="lang-ru">Видео</span></a>
+                <a href="../o-lektore.html"><span class="lang-kk">Дәріскер туралы</span><span class="lang-ru">О лекторе</span></a>
+            </nav>
+            <div class="tools">
+                <div class="seg" role="group" aria-label="Тіл / Язык">
+                    <button type="button" data-set-lang="kk">ҚАЗ</button>
+                    <button type="button" data-set-lang="ru">RU</button>
+                </div>
+                <button type="button" class="icon-btn" id="themeBtn" aria-label="Қараңғы тақырып / Тёмная тема">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- /shell:top -->
+    <main class="wrap game">
+        <div class="game-head">
+            <span class="tag"><span class="lang-kk">Тренажер</span><span class="lang-ru">Тренажёр</span></span>
+            <h2><span class="lang-kk">Артық қадамды алып таста</span><span class="lang-ru">Убери лишний шаг</span></h2>
+        </div>
+
+        <section id="intro" class="panel">
+            <p class="lead"><span class="lang-kk">Бюрократия — азамат үшін нәтижені өзгертпейтін, бірақ уақыт алатын қадам. Оны тауып көріңіз.</span><span class="lang-ru">Бюрократия — это шаг, который не меняет результат для гражданина, но отнимает время. Попробуйте его найти.</span></p>
+            <ul class="rules">
+                <li><span class="lang-kk">Екі процедура. Әр қадам үшін шешіңіз: қалдыру, цифрға көшіру немесе алып тастау.</span><span class="lang-ru">Две процедуры. Про каждый шаг решите: оставить, перевести в цифру или убрать.</span></li>
+                <li><span class="lang-kk">Процедура мерзімі көз алдыңызда қысқарады. Бірақ керек қадамды алып тастамаңыз.</span><span class="lang-ru">Срок процедуры сокращается на глазах. Но не уберите нужное.</span></li>
+                <li><span class="lang-kk">Процедуралар мен мерзімдер шартты.</span><span class="lang-ru">Процедуры и сроки условные.</span></li>
+            </ul>
+            <div class="actions"><button type="button" class="btn btn-primary" id="startBtn"><span class="lang-kk">Бастау</span><span class="lang-ru">Начать</span></button></div>
+        </section>
+
+        <section id="play" class="audit" hidden>
+            <div class="mission">
+                <div class="meter-top"><span id="levelTitle"></span><span id="levelNo"></span></div>
+            </div>
+            <div class="counter" aria-live="polite">
+                <div><span><span class="lang-kk">Процедура мерзімі</span><span class="lang-ru">Срок процедуры</span></span><b id="daysNow"></b><small><span class="lang-kk">басында</span><span class="lang-ru">вначале</span> <span id="daysBefore"></span></small></div>
+                <div class="bar"><i id="daysFill"></i></div>
+                <div class="counter-row"><span><span class="lang-kk">Қадамдар</span><span class="lang-ru">Шагов</span>: <strong id="stepsNow"></strong></span><span id="stepsLeft"></span></div>
+            </div>
+            <ol class="steps" id="list"></ol>
+            <div class="panel level-summary" id="summary" aria-live="polite" hidden></div>
+            <button type="button" class="btn btn-primary" id="nextBtn" hidden></button>
+        </section>
+
+        <section id="result" class="panel" hidden></section>
+    </main>
+    <!-- shell:bottom -->
+    <div class="ornament" aria-hidden="true"></div>
+    <footer>
+        <div class="wrap">&copy; 2026 <span class="lang-kk">Офицеров Сергей. Барлық құқықтар қорғалған.</span><span class="lang-ru">Офицеров Сергей. Все права защищены.</span></div>
+    </footer>
+    <!-- /shell:bottom -->
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/game-steps.js"></script>
+</body>
+</html>

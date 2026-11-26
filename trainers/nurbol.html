@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нұрболдың бір күні | День Нурбола | Офицеров Сергей</title>
+    <meta name="description" content="Сюжетный тренажёр для госслужащих: когда доверять системе, когда перепроверить, а когда позвонить заявителю.">
+    <meta property="og:url" content="https://ofitserov.kz/trainers/nurbol.html">
+    <meta property="og:site_name" content="Офицеров Сергей">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="День Нурбола | Офицеров Сергей">
+    <meta property="og:description" content="Сюжетный тренажёр для госслужащих: когда доверять системе, когда перепроверить, а когда позвонить заявителю.">
+    <meta property="og:image" content="https://ofitserov.kz/assets/images/lector.jpg">
+    <link rel="canonical" href="https://ofitserov.kz/trainers/nurbol.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="../assets/css/ui.css">
+    <link rel="stylesheet" href="../assets/css/game.css">
+</head>
+<body data-lang="kk">
+    <!-- shell:top -->
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="../index.html"><i></i><span class="lang-kk">Офицеров / ЖИ</span><span class="lang-ru">Офицеров / ИИ</span></a>
+            <nav class="nav">
+                <a href="../index.html#trainers"><span class="lang-kk">Тренажерлер</span><span class="lang-ru">Тренажёры</span></a>
+                <a href="../index.html#lectures"><span class="lang-kk">Дәрістер</span><span class="lang-ru">Лекции</span></a>
+                <a href="../ai-test.html"><span class="lang-kk">Тест</span><span class="lang-ru">Тест</span></a>
+                <a href="../videos.html"><span class="lang-kk">Бейнесабақтар</span><span class="lang-ru">Видео</span></a>
+                <a href="../o-lektore.html"><span class="lang-kk">Дәріскер туралы</span><span class="lang-ru">О лекторе</span></a>
+            </nav>
+            <div class="tools">
+                <div class="seg" role="group" aria-label="Тіл / Язык">
+                    <button type="button" data-set-lang="kk">ҚАЗ</button>
+                    <button type="button" data-set-lang="ru">RU</button>
+                </div>
+                <button type="button" class="icon-btn" id="themeBtn" aria-label="Қараңғы тақырып / Тёмная тема">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- /shell:top -->
+    <main class="wrap game">
+        <div class="game-head">
+            <span class="tag"><span class="lang-kk">Тренажер</span><span class="lang-ru">Тренажёр</span></span>
+            <h2><span class="lang-kk">Нұрболдың бір күні</span><span class="lang-ru">День Нурбола</span></h2>
+        </div>
+
+        <section id="intro" class="panel">
+            <p class="lead"><span class="lang-kk">Сіз — Нұрболсыз, әлеуметтік қорғау бөлімінің маманы. Жүйе шешім ұсынады, ал қол қоятын — сіз. Күн соңына дейін төрт сағат бар.</span><span class="lang-ru">Вы — Нурбол, специалист отдела соцзащиты. Система предлагает решения, а подписываете их вы. До конца дня четыре часа.</span></p>
+            <ul class="rules">
+                <li><span class="lang-kk">Жеті іс. Әр әрекеттің уақыты бар: бәрін тексеруге үлгермейсіз.</span><span class="lang-ru">Семь дел. У каждого действия есть цена во времени: перепроверить всё не получится.</span></li>
+                <li><span class="lang-kk">Үш көрсеткішті бақылаңыз: уақыт, адамдардың сенімі және қателер.</span><span class="lang-ru">Следите за тремя показателями: временем, доверием людей и ошибками.</span></li>
+                <li><span class="lang-kk">Барлық адамдар мен жағдайлар ойдан шығарылған.</span><span class="lang-ru">Все люди и ситуации вымышленные.</span></li>
+            </ul>
+            <div class="actions"><button type="button" class="btn btn-primary" id="startBtn"><span class="lang-kk">Жұмыс күнін бастау</span><span class="lang-ru">Начать рабочий день</span></button></div>
+        </section>
+
+        <section id="play" hidden>
+            <div class="stats">
+                <div class="stat"><span><span class="lang-kk">Уақыт</span><span class="lang-ru">Время</span></span><b id="timeValue"></b><div class="bar"><i id="timeFill"></i></div></div>
+                <div class="stat"><span><span class="lang-kk">Сенім</span><span class="lang-ru">Доверие</span></span><b id="trustValue"></b><div class="bar"><i id="trustFill"></i></div></div>
+                <div class="stat errors"><span><span class="lang-kk">Қателер</span><span class="lang-ru">Ошибки</span></span><b id="errorValue"></b></div>
+            </div>
+            <div class="stage">
+                <article class="case" aria-live="polite">
+                    <small id="caseNo"></small>
+                    <h3 id="caseTitle"></h3>
+                    <p id="story"></p>
+                    <div class="advice"><b><span class="lang-kk">Жүйенің ұсынысы</span><span class="lang-ru">Система предлагает</span></b><p id="system"></p></div>
+                </article>
+                <div class="side">
+                    <div id="options" class="choices"></div>
+                    <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+                    <button type="button" class="btn btn-primary" id="nextBtn" hidden></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="result" class="panel" hidden></section>
+    </main>
+    <!-- shell:bottom -->
+    <div class="ornament" aria-hidden="true"></div>
+    <footer>
+        <div class="wrap">&copy; 2026 <span class="lang-kk">Офицеров Сергей. Барлық құқықтар қорғалған.</span><span class="lang-ru">Офицеров Сергей. Все права защищены.</span></div>
+    </footer>
+    <!-- /shell:bottom -->
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/game-nurbol.js"></script>
+</body>
+</html>
