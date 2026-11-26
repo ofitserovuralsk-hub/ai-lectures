@@ -21,6 +21,14 @@
     <meta name="twitter:description" content="ЖИ құралдарын мемлекеттік секторда, білім беруде және күнделікті жұмыста тиімді қолдану бойынша авторлық бейнешолулар.">
     <link rel="stylesheet" href="assets/css/fonts.css">
     <link rel="stylesheet" href="assets/css/lecture.css">
+    <style>
+        .reel-iframe { display: none; }
+        .reel-mobile { display: flex; }
+        @media (min-width: 768px) {
+            .reel-iframe { display: block; }
+            .reel-mobile { display: none; }
+        }
+    </style>
     <link rel="stylesheet" href="assets/css/tailwind.css">
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col" data-lang="kk">
@@ -265,10 +273,20 @@
             <!-- Reel 1: Академия госуправления при Президенте РК -->
             <article id="academy-course" class="reel-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col md:flex-row">
                 <div class="reel-embed bg-slate-100 border-b md:border-b-0 md:border-r border-slate-200 flex-shrink-0 w-full max-w-[400px] mx-auto md:mx-0 md:w-[360px] md:max-w-none">
+                    <a href="https://www.instagram.com/reel/DQtNjw9DaU-/" target="_blank" rel="noopener"
+                       class="reel-mobile flex-col items-center justify-center gap-4 aspect-video text-white text-center px-6"
+                       style="background: linear-gradient(135deg, #833ab4 0%, #c13584 50%, #fd1d1d 100%);">
+                        <span class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg" style="background:rgba(255,255,255,.25)">
+                            <svg class="w-7 h-7 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                        <span class="font-bold text-sm">
+                            <span class="lang-kk">Instagram-да қарау →</span><span class="lang-ru">Смотреть в Instagram →</span>
+                        </span>
+                    </a>
                     <iframe src="https://www.instagram.com/reel/DQtNjw9DaU-/embed"
                             title="Instagram Reels"
                             loading="lazy" scrolling="no" allowfullscreen
-                            class="block w-full border-0" style="height:660px;"></iframe>
+                            class="reel-iframe w-full border-0" style="height:660px;"></iframe>
                 </div>
                 <div class="p-6 md:p-8 flex flex-col flex-grow md:justify-center">
                     <div class="flex flex-wrap items-center gap-2 mb-3">
@@ -313,7 +331,7 @@
             // Instagram Reels: высота эмбеда зависит от его ширины (медиа 4:5 + шапка/футер)
             function sizeReels() {
                 document.querySelectorAll('.reel-embed iframe').forEach(function (frame) {
-                    var width = frame.clientWidth || frame.parentElement.clientWidth;
+                    var width = frame.clientWidth;
                     if (width) frame.style.height = Math.round(width * 1.25 + 210) + 'px';
                 });
             }
