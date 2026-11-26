@@ -1,4 +1,4 @@
-/* Прототип нового дизайна: светлый редакционный стиль + «цифровая степь».
+/* Дизайн сайта: светлый редакционный стиль + «цифровая степь».
    Без сборки и внешних сервисов; шрифты — локальные из assets/fonts. */
 
 :root {
@@ -83,6 +83,7 @@ img { max-width: 100%; display: block; }
 .nav { display: flex; gap: 22px; font-weight: 500; font-size: .95rem; flex-wrap: wrap; }
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 .tools { display: flex; gap: 8px; align-items: center; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -110,14 +111,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero h1 em { font-style: normal; color: var(--accent); display: block; }
 .hero p { max-width: 640px; color: var(--muted); font-size: 1.15rem; margin-top: 20px; }
 .actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-.credential { display: flex; gap: 16px; align-items: center; margin-top: 40px; padding: 18px 22px; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--card); text-decoration: none; }
+.credential { display: flex; gap: 16px; align-items: flex-start; margin-top: 40px; padding: 18px 22px; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--card); }
 .credential b { display: block; line-height: 1.35; }
-.credential span.sub { display: block; font-size: .9rem; color: var(--muted); }
+.credential .sub { font-size: .92rem; color: var(--muted); margin-top: 6px; max-width: 760px; }
+.credential .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.credential .links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 10px; font-weight: 700; font-size: .95rem; }
+.credential .links a { color: var(--accent); text-decoration: none; }
 .seal { flex: 0 0 48px; height: 48px; border-radius: 14px; background: var(--gold); color: var(--on-gold); display: grid; place-items: center; font: 800 1.2rem 'Montserrat', sans-serif; }
 
 section.block { padding-block: 48px; }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
 .head p { color: var(--muted); max-width: 520px; }
+
+.regalia { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.regalia li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: .9rem; color: var(--muted); line-height: 1.45; }
+.regalia strong { display: block; color: var(--ink); margin-bottom: 2px; }
+.regalia b { display: block; color: var(--accent); font-family: 'Montserrat', sans-serif; margin-bottom: 4px; }
 
 /* ---------- Плитки ---------- */
 .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
@@ -159,7 +168,6 @@ a.tile:hover { transform: translateY(-4px); border-color: var(--accent); }
 .lector img { width: 220px; height: 220px; object-fit: cover; border-radius: var(--radius); }
 .lector p { color: var(--muted); max-width: 640px; margin-top: 12px; }
 footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .9rem; margin-top: 40px; }
-.proto { background: var(--warn-bg); color: var(--warn); text-align: center; font-size: .85rem; padding: 6px 16px; font-weight: 500; }
 
 @media (max-width: 900px) {
     .tile, .w3, .w4 { grid-column: span 3; }
@@ -167,7 +175,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
 }
 @media (max-width: 620px) {
     .tile, .w3, .w4 { grid-column: span 6; }
-    .path { grid-template-columns: 1fr; }
+    .path, .regalia { grid-template-columns: 1fr; }
     .lector { grid-template-columns: 1fr; }
     .search { margin-left: 0; width: 100%; }
     .nav { order: 3; width: 100%; gap: 16px; font-size: .88rem; }

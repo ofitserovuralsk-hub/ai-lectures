@@ -1,4 +1,4 @@
-/* Лекции в новом дизайне. Подключается после tailwind.css и ui.css.
+/* Лекции, видео и страница о лекторе в новом дизайне. Подключается после tailwind.css и ui.css.
    Содержимое страниц не переписывалось: старые цветовые классы здесь переведены на палитру нового стиля,
    поэтому тёмная тема работает на всех лекциях. */
 
@@ -10,12 +10,14 @@
 .bg-amber-100 { background-color: var(--warn-bg); }
 .bg-amber-50 { background-color: var(--warn-bg); }
 .bg-amber-50\/30 { background-color: var(--warn-bg); }
+.bg-amber-50\/40 { background-color: var(--warn-bg); }
 .bg-amber-50\/50 { background-color: var(--warn-bg); }
 .bg-blue-100 { background-color: var(--soft); }
 .bg-blue-50 { background-color: var(--soft); }
 .bg-cyan-100 { background-color: var(--ok-bg); }
 .bg-emerald-100 { background-color: var(--ok-bg); }
 .bg-fuchsia-100 { background-color: var(--violet-bg); }
+.bg-fuchsia-50 { background-color: var(--violet-bg); }
 .bg-indigo-100 { background-color: var(--soft); }
 .bg-indigo-50 { background-color: var(--soft); }
 .bg-indigo-50\/50 { background-color: var(--soft); }
@@ -34,6 +36,7 @@
 .bg-red-50\/10 { background-color: var(--bad-bg); }
 .bg-red-50\/20 { background-color: var(--bad-bg); }
 .bg-red-50\/30 { background-color: var(--bad-bg); }
+.bg-red-600 { background-color: #C4302B; }
 .bg-red-900\/60 { background-color: rgba(255,255,255,.08); }
 .bg-slate-100 { background-color: var(--bg2); }
 .bg-slate-50 { background-color: var(--bg2); }
@@ -55,11 +58,13 @@
 .border-blue-600 { border-color: var(--accent); }
 .border-cyan-500 { border-color: var(--ok); }
 .border-emerald-500 { border-color: var(--ok); }
+.border-fuchsia-100 { border-color: color-mix(in srgb, var(--violet) 35%, transparent); }
 .border-fuchsia-500 { border-color: var(--violet); }
 .border-green-500 { border-color: var(--ok); }
 .border-indigo-100 { border-color: var(--line); }
 .border-indigo-200 { border-color: var(--line); }
 .border-indigo-400 { border-color: var(--accent); }
+.border-indigo-50 { border-color: var(--line); }
 .border-indigo-600 { border-color: var(--accent); }
 .border-indigo-700 { border-color: var(--line); }
 .border-indigo-700\/50 { border-color: var(--line); }
@@ -81,6 +86,7 @@
 .border-sky-200 { border-color: var(--line); }
 .border-slate-100 { border-color: var(--line); }
 .border-slate-200 { border-color: var(--line); }
+.border-slate-200\/80 { border-color: var(--line); }
 .border-slate-300 { border-color: var(--line); }
 .border-slate-400 { border-color: var(--muted); }
 .border-slate-500 { border-color: var(--muted); }
@@ -90,10 +96,12 @@
 .border-teal-600 { border-color: var(--ok); }
 .border-teal-700\/50 { border-color: var(--ok); }
 .border-teal-800 { border-color: var(--ok); }
+.hover\:bg-amber-300:hover { background-color: var(--gold); filter: brightness(1.08); }
 .hover\:bg-indigo-900:hover { background-color: var(--deep); filter: brightness(1.2); }
 .hover\:bg-sky-800:hover { background-color: var(--deep); filter: brightness(1.2); }
 .hover\:bg-slate-200:hover { background-color: var(--soft); }
 .hover\:bg-yellow-300:hover { background-color: var(--gold); filter: brightness(1.08); }
+.hover\:text-amber-600:hover { color: var(--accent); }
 .text-\[\#1A237E\] { color: var(--ink); }
 .text-amber-400 { color: var(--warn); }
 .text-amber-600 { color: var(--warn); }
@@ -105,6 +113,8 @@
 .text-blue-900 { color: var(--accent); }
 .text-cyan-900 { color: var(--ok); }
 .text-emerald-900 { color: var(--ok); }
+.text-fuchsia-700 { color: var(--violet); }
+.text-fuchsia-800 { color: var(--violet); }
 .text-fuchsia-900 { color: var(--violet); }
 .text-gray-300 { color: var(--muted); }
 .text-gray-400 { color: var(--muted); }
@@ -118,6 +128,7 @@
 .text-indigo-100 { color: var(--muted); }
 .text-indigo-200 { color: var(--muted); }
 .text-indigo-300 { color: var(--muted); }
+.text-indigo-600 { color: var(--accent); }
 .text-indigo-800 { color: var(--accent); }
 .text-indigo-900 { color: var(--accent); }
 .text-indigo-950 { color: var(--ink); }
@@ -130,6 +141,7 @@
 .text-purple-900 { color: var(--violet); }
 .text-red-400 { color: var(--bad); }
 .text-red-50 { color: var(--bad); }
+.text-red-500 { color: var(--bad); }
 .text-red-600 { color: var(--bad); }
 .text-red-700 { color: var(--bad); }
 .text-red-800 { color: var(--bad); }
@@ -173,6 +185,8 @@ div.bg-gradient-to-b { background-color: var(--card); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-blue-900 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-cyan-900 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-emerald-900 { color: var(--on-deep-muted); }
+:is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-fuchsia-700 { color: var(--on-deep-muted); }
+:is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-fuchsia-800 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-fuchsia-900 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-gray-300 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-gray-400 { color: var(--on-deep-muted); }
@@ -186,6 +200,7 @@ div.bg-gradient-to-b { background-color: var(--card); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-indigo-100 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-indigo-200 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-indigo-300 { color: var(--on-deep-muted); }
+:is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-indigo-600 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-indigo-800 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-indigo-900 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-indigo-950 { color: var(--on-deep-muted); }
@@ -198,6 +213,7 @@ div.bg-gradient-to-b { background-color: var(--card); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-purple-900 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-red-400 { color: #FF9C91; }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-red-50 { color: #FF9C91; }
+:is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-red-500 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-red-600 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-red-700 { color: var(--on-deep-muted); }
 :is(.bg-\[\#1A237E\], .bg-indigo-900, .bg-indigo-950, .bg-purple-950, .bg-sky-700, .bg-slate-700, .bg-slate-900, .closing, .prompt-code) .text-red-800 { color: var(--on-deep-muted); }
@@ -273,6 +289,19 @@ div.bg-gradient-to-b { background-color: var(--card); }
 :root[data-theme="dark"] .chart-container { background: #FFFFFF; border-radius: 14px; padding: 10px; }
 button.back-to-top { background-color: var(--accent); color: var(--on-accent); }
 button.back-to-top:hover { background-color: var(--deep); color: var(--on-deep); }
+
+/* ---------- Видео и «О лекторе» ---------- */
+.lec-hero .profile { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+.profile > img { border-color: var(--gold); box-shadow: none; }
+.profile > div { flex: 1 1 280px; min-width: 0; }
+.lec-hero .profile h1 { margin-top: 0; }
+.lec-hero .profile p { color: var(--muted); }
+.lec-hero .profile a.bg-amber-400 { background: var(--gold); color: var(--on-gold); border-radius: 999px; }
+.lec-main h3 { color: var(--ink); }
+:is(.video-card, .reel-card) { border-radius: var(--radius); box-shadow: none; }
+:is(.video-card, .reel-card):hover { box-shadow: none; border-color: var(--accent); }
+.lec-main section.bg-indigo-950 h3 { color: var(--on-deep); }
+.lec-main .fill-in { background: var(--bg2); border-color: var(--line); color: var(--muted); }
 
 /* ---------- Финальный блок лекции ---------- */
 .closing { background: var(--deep); color: var(--on-deep); border-radius: 28px; padding: clamp(28px, 6vw, 56px) 24px; text-align: center; margin-block: 24px 48px; }

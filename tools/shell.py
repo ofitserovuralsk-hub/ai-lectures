@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Общие шапка и подвал всех страниц нового дизайна.
+"""Общие шапка и подвал всех страниц сайта.
 
 Правите меню или подвал здесь и запускаете из корня проекта:
 
     python tools/shell.py
 
 Скрипт заменяет всё между метками <!-- shell:top --> ... <!-- /shell:top -->
-и <!-- shell:bottom --> ... <!-- /shell:bottom --> на страницах prototype/ и lectures/.
-Остальное содержимое страниц не трогает.
+и <!-- shell:bottom --> ... <!-- /shell:bottom --> на страницах в корне, в trainers/ и в lectures/.
+Остальное содержимое страниц не трогает. Страницы без меток (zhaloba.html) пропускаются.
 """
 import io
 import os
@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = sorted(ROOT.glob("prototype/*.html")) + sorted(ROOT.glob("lectures/*.html"))
+PAGES = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("trainers/*.html")) + sorted(ROOT.glob("lectures/*.html"))
 
 
 def T(kk, ru):
@@ -24,8 +24,8 @@ def T(kk, ru):
 
 # (путь от корня проекта, якорь, подписи KK/RU)
 NAV = [
-    ("prototype/index.html", "#trainers", ("Тренажерлер", "Тренажёры")),
-    ("prototype/index.html", "#lectures", ("Дәрістер", "Лекции")),
+    ("index.html", "#trainers", ("Тренажерлер", "Тренажёры")),
+    ("index.html", "#lectures", ("Дәрістер", "Лекции")),
     ("ai-test.html", "", ("Тест", "Тест")),
     ("videos.html", "", ("Бейнесабақтар", "Видео")),
     ("o-lektore.html", "", ("Дәріскер туралы", "О лекторе")),
@@ -40,12 +40,14 @@ def link(page, target):
 
 
 def top(page):
-    items = "\n".join(
-        f'                <a href="{link(page, path)}{anchor}">{T(*name)}</a>' for path, anchor, name in NAV)
-    return f'''    <div class="proto">{T("Жаңа дизайн прототипі — сайтта әлі жарияланбаған", "Прототип нового дизайна — на сайте ещё не опубликован")}</div>
-    <header class="top">
+    def item(path, anchor, name):
+        current = ' aria-current="page"' if not anchor and page == ROOT / path else ""
+        return f'                <a href="{link(page, path)}{anchor}"{current}>{T(*name)}</a>'
+
+    items = "\n".join(item(*entry) for entry in NAV)
+    return f'''    <header class="top">
         <div class="wrap">
-            <a class="logo" href="{link(page, "prototype/index.html")}"><i></i>{T("Офицеров / ЖИ", "Офицеров / ИИ")}</a>
+            <a class="logo" href="{link(page, "index.html")}"><i></i>{T("Офицеров / ЖИ", "Офицеров / ИИ")}</a>
             <nav class="nav">
 {items}
             </nav>

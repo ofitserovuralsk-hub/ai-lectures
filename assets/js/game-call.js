@@ -271,7 +271,7 @@
             <div class="actions">
                 <button type="button" class="btn btn-primary" id="againBtn">${T(L('Қайта өту', 'Пройти ещё раз'))}</button>
                 <a class="btn btn-line" href="../lectures/digital-defense-gov-lecture.html">${T(L('Дәрісті оқу →', 'Читать лекцию →'))}</a>
-                <a class="btn btn-line" href="index.html#trainers">${T(L('Басқа тренажерлер', 'Другие тренажёры'))}</a>
+                <a class="btn btn-line" href="../index.html#trainers">${T(L('Басқа тренажерлер', 'Другие тренажёры'))}</a>
             </div>`;
         $('againBtn').addEventListener('click', start);
         $('play').hidden = true;

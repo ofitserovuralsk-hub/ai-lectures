@@ -6,27 +6,30 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Шағым мәтіні / Текст жалобы</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/fonts.css">
     <style>
-        :root { --bg:#f1f5f9; --card:#fff; --text:#1e293b; --muted:#64748b; --brand:#1e1b4b; --accent:#fbbf24; --border:#e2e8f0; --ok:#15803d; }
+        /* Палитра как у остального сайта (assets/css/ui.css); страница самостоятельная и лёгкая */
+        :root { --bg:#F6F5F1; --card:#FFFFFF; --text:#14191B; --brand:#0B6B73; --on-brand:#FFFFFF; --accent:#E5B84B; --on-accent:#2B1F02; --border:#E2DED3; --ok:#1B6E45; --on-ok:#FFFFFF; }
         @media (prefers-color-scheme: dark) {
-            :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --brand:#fbbf24; --accent:#fbbf24; --border:#334155; --ok:#4ade80; }
+            :root { --bg:#0A1316; --card:#112126; --text:#EDF1EC; --brand:#3FC9CF; --on-brand:#05282B; --border:#21363C; --ok:#7FDCAA; --on-ok:#05281A; }
         }
         * { box-sizing: border-box; }
         body { margin:0; background:var(--bg); color:var(--text); font-family:Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height:1.6; }
+        .ornament { height:32px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='32' viewBox='0 0 56 32' fill='none' stroke='%23E5B84B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M28 28V15C28 7 18 4 14 10c-3 5 3 10 6 6'/%3E%3Cpath d='M28 15c0-8 10-11 14-5 3 5-3 10-6 6'/%3E%3Cpath d='M0 28h56' stroke='%2320B8BE'/%3E%3C/svg%3E") repeat-x center / 56px 32px; }
         .wrap { max-width:760px; margin:0 auto; padding:16px; }
         .tabs { display:flex; gap:8px; margin:8px 0 16px; }
-        .tab { flex:1; padding:14px 8px; font-size:18px; font-weight:700; border:2px solid var(--border); background:var(--card); color:var(--text); border-radius:12px; cursor:pointer; }
-        .tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#1e1b4b; }
-        .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+        .tab { flex:1; padding:14px 8px; font:700 18px Montserrat, Roboto, sans-serif; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:999px; cursor:pointer; }
+        .tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:20px; }
         .card[hidden] { display:none; }
-        h1 { font-size:20px; margin:0 0 12px; color:var(--brand); }
+        h1 { font:800 22px/1.2 Montserrat, Roboto, sans-serif; margin:0 0 12px; color:var(--brand); }
         .text { font-size:18px; white-space:pre-wrap; word-wrap:break-word; }
-        .copy { display:block; width:100%; margin-top:20px; padding:16px; font-size:18px; font-weight:700; border:0; border-radius:12px; background:#1e1b4b; color:#fff; cursor:pointer; }
-        @media (prefers-color-scheme: dark) { .copy { background:var(--accent); color:#1e1b4b; } }
-        .copy.done { background:var(--ok); color:#fff; }
+        .copy { display:block; width:100%; margin-top:20px; padding:16px; font:700 18px Roboto, sans-serif; border:0; border-radius:999px; background:var(--brand); color:var(--on-brand); cursor:pointer; }
+        .copy.done { background:var(--ok); color:var(--on-ok); }
     </style>
 </head>
 <body>
+<div class="ornament" aria-hidden="true"></div>
 <div class="wrap">
     <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-kk" aria-selected="true" onclick="show('kk')">ҚАЗАҚША</button>

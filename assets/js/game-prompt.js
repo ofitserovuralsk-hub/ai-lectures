@@ -279,7 +279,7 @@
                 <button type="button" class="btn btn-gold" id="toBuilder">${T(L('Өз промптымды құрастыру →', 'Собрать свой промпт →'))}</button>
                 <button type="button" class="btn btn-line" id="againBtn">${T(L('Қайта өту', 'Пройти ещё раз'))}</button>
                 <a class="btn btn-line" href="../lectures/ai-new-role-gov-lecture.html">${T(L('Дәрісті оқу →', 'Читать лекцию →'))}</a>
-                <a class="btn btn-line" href="index.html#trainers">${T(L('Басқа тренажерлер', 'Другие тренажёры'))}</a>
+                <a class="btn btn-line" href="../index.html#trainers">${T(L('Басқа тренажерлер', 'Другие тренажёры'))}</a>
             </div>`;
         $('againBtn').addEventListener('click', start);
         $('toBuilder').addEventListener('click', openBuilder);
