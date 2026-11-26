@@ -13,7 +13,7 @@
 
     // История, на которую ссылается объяснение: открывается в новой вкладке, чтобы не потерять ход игры
     const NURBOL = {
-        href: '../lectures/ai-new-role-gov-lecture.html#nurbol-story',
+        href: '../lectures/ai-new-role-gov-lecture.html?v=d69788d0#nurbol-story',
         text: L('Нұрбол оқиғасын оқу', 'Прочитать историю Нурбола')
     };
 
@@ -209,8 +209,8 @@
                      'Возьмите одну процедуру и про каждый шаг спросите: меняет ли он результат для гражданина? В настоящей процедуре решают требования закона.'))}</p>
             <div class="actions">
                 <button type="button" class="btn btn-primary" id="againBtn">${T(L('Қайта өту', 'Пройти ещё раз'))}</button>
-                <a class="btn btn-line" href="../lectures/ai-new-role-gov-lecture.html">${T(L('Дәрісті оқу →', 'Читать лекцию →'))}</a>
-                <a class="btn btn-line" href="../index.html#trainers">${T(L('Басқа тренажерлер', 'Другие тренажёры'))}</a>
+                <a class="btn btn-line" href="../lectures/ai-new-role-gov-lecture.html?v=d69788d0">${T(L('Дәрісті оқу →', 'Читать лекцию →'))}</a>
+                <a class="btn btn-line" href="../index.html?v=d69788d0#trainers">${T(L('Басқа тренажерлер', 'Другие тренажёры'))}</a>
             </div>`;
         $('againBtn').addEventListener('click', start);
         $('play').hidden = true;

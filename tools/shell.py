@@ -1,14 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Общие шапка и подвал всех страниц сайта.
+"""Общие шапка и подвал всех страниц сайта и номера версий в ссылках.
 
-Правите меню или подвал здесь и запускаете из корня проекта:
+Запускайте из корня проекта после ЛЮБОЙ правки страниц, стилей или скриптов:
 
     python tools/shell.py
 
-Скрипт заменяет всё между метками <!-- shell:top --> ... <!-- /shell:top -->
-и <!-- shell:bottom --> ... <!-- /shell:bottom --> на страницах в корне, в trainers/ и в lectures/.
-Остальное содержимое страниц не трогает. Страницы без меток (zhaloba.html) пропускаются.
+1. Заменяет всё между метками <!-- shell:top --> ... <!-- /shell:top -->
+   и <!-- shell:bottom --> ... <!-- /shell:bottom --> на страницах в корне, в trainers/ и в lectures/.
+   Меню и подвал правятся здесь. Страницы без меток (zhaloba.html) шапку не получают.
+2. Дописывает ко всем внутренним ссылкам на .html, .css и .js номер версии (?v=1a2b3c4d).
+   Версия вычисляется из содержимого сайта: что-то изменилось — меняется и номер, и браузер
+   посетителя скачивает свежие файлы вместо сохранённых в кэше.
 """
+import hashlib
 import io
 import os
 import re
@@ -16,6 +20,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("trainers/*.html")) + sorted(ROOT.glob("lectures/*.html"))
+STYLES = sorted(ROOT.glob("assets/css/*.css"))
+SCRIPTS = sorted(ROOT.glob("assets/js/*.js"))
+
+VERSION = re.compile(r"\?v=[0-9a-f]{8}")
+# Строка в кавычках, которая выглядит как относительный путь к странице, стилю или скрипту
+LINK = re.compile(r"""(?P<quote>["'])(?P<path>(?:\.\./)*(?:[\w-]+/)*[\w-]+(?:\.min)?\.(?:html|css|js))"""
+                  r"""(?:\?v=[0-9a-f]{8})?(?P<anchor>#[\w-]*)?(?P=quote)""")
 
 
 def T(kk, ru):
@@ -71,23 +82,61 @@ def bottom(page):
     </footer>'''
 
 
-def apply(page):
-    text = io.open(page, encoding="utf-8", newline="").read()
+def read(path):
+    return io.open(path, encoding="utf-8", newline="").read()
+
+
+def with_shell(page, text):
+    """Подставляет шапку и подвал. Страницу без меток возвращает как есть."""
     eol = "\r\n" if "\r\n" in text else "\n"
-    new = text
     for name, build in (("top", top), ("bottom", bottom)):
         pattern = re.compile(rf"(<!-- shell:{name} -->).*?([ \t]*<!-- /shell:{name} -->)", re.S)
-        if not pattern.search(new):
-            return None
-        block = build(page).replace("\n", eol)
-        new = pattern.sub(lambda m: f"{m.group(1)}{eol}{block}{eol}{m.group(2)}", new, count=1)
-    if new != text:
-        io.open(page, "w", encoding="utf-8", newline="").write(new)
-    return new != text
+        if pattern.search(text):
+            block = build(page).replace("\n", eol)
+            text = pattern.sub(lambda m: f"{m.group(1)}{eol}{block}{eol}{m.group(2)}", text, count=1)
+    return text
+
+
+def site_version(contents):
+    """Один номер на весь сайт: от содержимого без самих номеров версий и без различий в переводах строк."""
+    digest = hashlib.sha256()
+    for path in sorted(contents, key=lambda p: p.relative_to(ROOT).as_posix()):
+        clean = VERSION.sub("", contents[path]).replace("\r\n", "\n")
+        digest.update(path.relative_to(ROOT).as_posix().encode())
+        digest.update(clean.encode())
+    return digest.hexdigest()[:8]
+
+
+def with_versions(path, text, version):
+    # Пути в скриптах отсчитываются от страницы, которая их подключает: из корня или из trainers/
+    bases = [ROOT, ROOT / "trainers"] if path.suffix == ".js" else [path.parent]
+
+    def add(m):
+        if not any((base / m["path"]).is_file() for base in bases):
+            return m[0]
+        return f"{m['quote']}{m['path']}?v={version}{m['anchor'] or ''}{m['quote']}"
+
+    return LINK.sub(add, text)
+
+
+def main():
+    original = {path: read(path) for path in PAGES + STYLES + SCRIPTS}
+    contents = dict(original)
+    for page in PAGES:
+        contents[page] = with_shell(page, contents[page])
+
+    version = site_version(contents)
+    changed = 0
+    for path, text in contents.items():
+        # Стили ссылаются только на шрифты, а чужую минифицированную библиотеку не трогаем
+        if path.suffix != ".css" and not path.name.endswith(".min.js"):
+            text = with_versions(path, text, version)
+        if text != original[path]:
+            io.open(path, "w", encoding="utf-8", newline="").write(text)
+            print(f"{path.relative_to(ROOT).as_posix()}: обновлён")
+            changed += 1
+    print(f"Версия {version}, изменено файлов: {changed}")
 
 
 if __name__ == "__main__":
-    for page in PAGES:
-        result = apply(page)
-        status = "нет меток" if result is None else "обновлена" if result else "без изменений"
-        print(f"{page.relative_to(ROOT).as_posix()}: {status}")
+    main()

@@ -10,13 +10,13 @@
     // ---------- Темы и рекомендации ----------
 
     const LECTURES = {
-        basics: { href: 'lectures/ai-basics-gov.html', kk: 'ЖИ негіздері', ru: 'Основы ИИ' },
-        gen: { href: 'lectures/generative-ai-gov-lecture.html', kk: 'Генеративті ЖИ жүйелері', ru: 'Генеративные системы ИИ' },
-        prompts: { href: 'lectures/ai-praktikum-live-demo.html', kk: 'Практикум: 13 дайын промпт', ru: 'Практикум: 13 готовых промптов' },
-        bigdata: { href: 'lectures/big-data-ai-gov-lecture.html', kk: 'Үлкен деректерді ЖИ арқылы талдау', ru: 'Анализ больших данных и ИИ' },
-        human: { href: 'lectures/ai-human-culture-gov-lecture.html', kk: 'ЖИ және адам: жұмыс мәдениеті', ru: 'ИИ и человек: культура работы' },
-        ethics: { href: 'lectures/ai-ethics-gov-lecture.html', kk: 'ЖИ этикасы және қауіпсіздігі', ru: 'Этика и безопасность ИИ' },
-        defense: { href: 'lectures/digital-defense-gov-lecture.html', kk: 'ЖИ адамға қарсы: цифрлық гигиена', ru: 'ИИ против человека: цифровая гигиена' }
+        basics: { href: 'lectures/ai-basics-gov.html?v=d69788d0', kk: 'ЖИ негіздері', ru: 'Основы ИИ' },
+        gen: { href: 'lectures/generative-ai-gov-lecture.html?v=d69788d0', kk: 'Генеративті ЖИ жүйелері', ru: 'Генеративные системы ИИ' },
+        prompts: { href: 'lectures/ai-praktikum-live-demo.html?v=d69788d0', kk: 'Практикум: 13 дайын промпт', ru: 'Практикум: 13 готовых промптов' },
+        bigdata: { href: 'lectures/big-data-ai-gov-lecture.html?v=d69788d0', kk: 'Үлкен деректерді ЖИ арқылы талдау', ru: 'Анализ больших данных и ИИ' },
+        human: { href: 'lectures/ai-human-culture-gov-lecture.html?v=d69788d0', kk: 'ЖИ және адам: жұмыс мәдениеті', ru: 'ИИ и человек: культура работы' },
+        ethics: { href: 'lectures/ai-ethics-gov-lecture.html?v=d69788d0', kk: 'ЖИ этикасы және қауіпсіздігі', ru: 'Этика и безопасность ИИ' },
+        defense: { href: 'lectures/digital-defense-gov-lecture.html?v=d69788d0', kk: 'ЖИ адамға қарсы: цифрлық гигиена', ru: 'ИИ против человека: цифровая гигиена' }
     };
 
     const TOPICS = [
